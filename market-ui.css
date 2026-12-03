@@ -685,3 +685,11 @@ body[data-page="login"] .auth-card,body[data-page="register"] .auth-card{
   body[data-page="login"] .auth-section,body[data-page="register"] .auth-section{padding:24px 0 40px}
   body[data-page="login"] .auth-card,body[data-page="register"] .auth-card{margin:0 12px;padding:26px 20px 22px}
 }
+
+/* show / hide password button */
+.mk-pw{position:relative}
+.mk-pw input{padding-right:46px !important}
+.mk-pw-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:transparent;
+  color:#666;cursor:pointer;display:grid;place-items:center;border-radius:8px}
+.mk-pw-btn:hover{color:#111;background:#fff3c4}
+.mk-pw-btn:focus-visible{outline:2px solid #ffc700}
