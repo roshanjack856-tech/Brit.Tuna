@@ -654,3 +654,34 @@ body[data-page="home"] .market-brands-section > .container{background:#fff;borde
   .mk-rv{opacity:1}.mk-rv.mk-in,.offer-tile img,.offer-pct,.product-card .pc-badge{animation:none}
   .product-card:hover,.offer-tile:hover{transform:none}
 }
+
+/* moving bar: home page only */
+body:not([data-page="home"]) .mk-marquee{display:none !important}
+
+/* ===== professional login / register pages ===== */
+body[data-page="login"],body[data-page="register"]{background:#f1f2f4 !important;background-image:none !important}
+body[data-page="login"] .page-hero,body[data-page="register"] .page-hero{display:none !important}
+body[data-page="login"] .auth-section,body[data-page="register"] .auth-section{padding:48px 0 64px;background:transparent}
+body[data-page="login"] .auth-card,body[data-page="register"] .auth-card{
+  max-width:440px;margin:0 auto;background:#fff;border-radius:18px;padding:34px 30px 28px;
+  box-shadow:0 10px 34px rgba(0,0,0,.10);border-top:5px solid #ffc700}
+.auth-card h2{margin:0 0 6px;font-size:1.7rem;text-align:center;color:#111}
+.auth-card > p{margin:0 0 22px;text-align:center;color:#666;font-size:.95rem}
+.auth-card .form-group{margin-bottom:16px}
+.auth-card label{display:block;margin-bottom:6px;font-weight:600;font-size:.9rem;color:#222}
+.auth-card input[type="text"],.auth-card input[type="email"],.auth-card input[type="password"],.auth-card input[type="tel"]{
+  width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #d6d6d6;border-radius:10px;
+  font-size:1rem;background:#fafafa;transition:border-color .2s,box-shadow .2s,background .2s}
+.auth-card input:focus{outline:none;border-color:#ffc700;background:#fff;box-shadow:0 0 0 3px rgba(255,199,0,.28)}
+.auth-card form .btn-primary,.auth-card form button[type="submit"]{
+  width:100%;padding:13px 16px;border-radius:10px;font-size:1rem;font-weight:700;margin-top:6px;cursor:pointer}
+.auth-card .auth-divider{display:flex;align-items:center;gap:12px;margin:22px 0;color:#888;font-size:.8rem}
+.auth-card .auth-divider::before,.auth-card .auth-divider::after{content:"";flex:1;height:1px;background:#e3e3e3}
+.auth-card .auth-divider span{padding:0}
+.auth-card .google-auth-button{width:100%;box-sizing:border-box;justify-content:center}
+.auth-card .auth-footer{margin-top:20px;text-align:center;font-size:.92rem;color:#555}
+.auth-card .auth-footer a{color:#111;font-weight:700;text-decoration:underline;text-decoration-color:#ffc700;text-decoration-thickness:3px}
+@media (max-width:520px){
+  body[data-page="login"] .auth-section,body[data-page="register"] .auth-section{padding:24px 0 40px}
+  body[data-page="login"] .auth-card,body[data-page="register"] .auth-card{margin:0 12px;padding:26px 20px 22px}
+}
