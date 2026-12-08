@@ -1,5 +1,5 @@
 /* ==========================================================
-   style.css — shared styles for every Brit.Tuna page.
+   style.css — shared styles for every GoldenGiza page.
    Mobile/tablet rules are in responsive.css.
    ========================================================== */
 
@@ -2988,7 +2988,7 @@ button {
 
 
 /* ==========================================================
-   BRIT.TUNA MARKETPLACE HOME UI
+   GOLDENGIZA MARKETPLACE HOME UI
    ========================================================== */
 
 
@@ -4508,7 +4508,7 @@ button {
 }
 
 /* ==========================================================
-   BRIT.TUNA MARKETPLACE REDESIGN
+   GOLDENGIZA MARKETPLACE REDESIGN
    Meesho / Amazon-inspired shopping UI.
    Added at the END so it layers over the rules above.
    Brand: forest green #111111, cream, warm red.
@@ -6072,4 +6072,20 @@ html.perf-lite .sc-slide.is-active .sc-word {
 html.perf-lite .hero-prod,
 html.perf-lite .sc-prod {
   filter: none !important;
+}
+
+/* ===== GoldenGiza logo ===== */
+.logo .gg-logo{display:inline-flex;align-items:center;gap:10px;line-height:1}
+.logo .gg-mark{flex:none;display:block}
+.logo .gg-text{display:flex;flex-direction:column;align-items:center;gap:4px}
+.logo .gg-word{font-family:'Cinzel','Cormorant Garamond',Georgia,'Times New Roman',serif;font-weight:700;font-size:1.32rem;letter-spacing:.14em;
+  color:#d9ad2b;background:linear-gradient(180deg,#fbe9a0 0%,#e2b93b 48%,#a67f1b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-transform:uppercase}
+.logo .gg-tag{display:flex;align-items:center;gap:6px;font-family:'Montserrat',Arial,sans-serif;font-weight:600;font-size:.46rem;letter-spacing:.3em;color:#c9a23a;text-transform:uppercase;white-space:nowrap}
+.logo .gg-tag i{display:block;width:16px;height:1px;background:linear-gradient(90deg,transparent,#c9a23a)}
+.logo .gg-tag i:last-child{background:linear-gradient(90deg,#c9a23a,transparent)}
+@media (max-width:520px){
+  .logo .gg-mark{width:32px;height:32px}
+  .logo .gg-word{font-size:1.02rem;letter-spacing:.1em}
+  .logo .gg-tag{font-size:.4rem;letter-spacing:.22em}
+  .logo .gg-tag i{width:10px}
 }
