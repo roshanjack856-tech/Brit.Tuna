@@ -1,5 +1,5 @@
 /* ==========================================================
-   BRIT.TUNA  FEATURES  (batch 1)
+   GOLDENGIZA  FEATURES  (batch 1)
    - Search suggestions
    - Recently viewed
    - Quick view popup
@@ -352,10 +352,10 @@
       s.textContent = 'Share';
       anchor.parentNode.insertBefore(s, anchor.nextSibling);
       s.addEventListener('click', function () {
-        var title = (document.title || 'Brit.Tuna').replace(/\s*\|.*$/, '');
+        var title = (document.title || 'GoldenGiza').replace(/\s*\|.*$/, '');
         var url = location.href;
         if (navigator.share) {
-          navigator.share({ title: title, text: title + ' – Brit.Tuna', url: url }).catch(function () {});
+          navigator.share({ title: title, text: title + ' – GoldenGiza', url: url }).catch(function () {});
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(function () { toast('Link copied'); }, function () { toast('Copy the link from the address bar'); });
         } else {
