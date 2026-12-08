@@ -1,5 +1,5 @@
 /* ==========================================================
-   products.js — Brit.Tuna
+   products.js — GoldenGiza
    Product catalogue + Supabase products + product variants
    ========================================================== */
 
@@ -1242,7 +1242,7 @@ async function loadFromDatabase() {
   if (!window.supabaseClient) {
 
     console.warn(
-      'Brit.Tuna: Supabase client unavailable. Using demo products.'
+      'GoldenGiza: Supabase client unavailable. Using demo products.'
     );
 
     return cache;
@@ -1310,7 +1310,7 @@ async function loadFromDatabase() {
     if (result.error) {
 
       console.warn(
-        'Brit.Tuna: Supabase products unavailable. Using demo products.',
+        'GoldenGiza: Supabase products unavailable. Using demo products.',
         result.error
       );
 
@@ -1354,7 +1354,7 @@ async function loadFromDatabase() {
 
 
       console.log(
-        'Brit.Tuna: Loaded ' +
+        'GoldenGiza: Loaded ' +
         databaseProducts.length +
         ' product(s) from Supabase.'
       );
@@ -1365,7 +1365,7 @@ async function loadFromDatabase() {
 
 
     console.warn(
-      'Brit.Tuna: No active Supabase products with variants. Using demo catalogue.'
+      'GoldenGiza: No active Supabase products with variants. Using demo catalogue.'
     );
 
 
@@ -1375,7 +1375,7 @@ async function loadFromDatabase() {
   } catch (error) {
 
     console.warn(
-      'Brit.Tuna: Product loading failed. Using demo catalogue.',
+      'GoldenGiza: Product loading failed. Using demo catalogue.',
       error
     );
 
@@ -2343,7 +2343,7 @@ function productUrl(p) {
 
 
   var msg =
-    'Hello Brit.Tuna, I would like to order:\n' +
+    'Hello GoldenGiza, I would like to order:\n' +
     'Product: ' +
     p.name +
     '\nPack size: ' +
@@ -3028,7 +3028,7 @@ var bestsellerGrid =
 
   if (!grid) {
     console.warn(
-      'Brit.Tuna: product-grid not found.'
+      'GoldenGiza: product-grid not found.'
     );
     return;
   }
@@ -3337,7 +3337,7 @@ var bestsellerGrid =
     } catch (error) {
 
       console.error(
-        'Brit.Tuna: Shop render error.',
+        'GoldenGiza: Shop render error.',
         error
       );
 
@@ -3429,7 +3429,7 @@ var bestsellerGrid =
 
   if (!grid) {
     console.warn(
-      'Brit.Tuna: Products product-grid not found.'
+      'GoldenGiza: Products product-grid not found.'
     );
     return;
   }
@@ -3923,7 +3923,7 @@ var bestsellerGrid =
 
 
     var detailsWhatsappMessage =
-      'Hello Brit.Tuna, I would like to order:\n' +
+      'Hello GoldenGiza, I would like to order:\n' +
       'Product: ' +
       p.name +
       '\nPack size: ' +
@@ -4999,7 +4999,7 @@ pdThumbnailButtons.forEach(
       /* WHATSAPP MESSAGE */
 
       var msg =
-        'Hello Brit.Tuna, I would like to order:\n' +
+        'Hello GoldenGiza, I would like to order:\n' +
         'Product: ' +
         p.name +
         '\nPack size: ' +
@@ -5262,7 +5262,7 @@ pdThumbnailButtons.forEach(
         ) {
 
           console.error(
-            'Brit.Tuna: Cart is not available.'
+            'GoldenGiza: Cart is not available.'
           );
 
           toast(
@@ -5346,7 +5346,7 @@ pdThumbnailButtons.forEach(
         } catch (error) {
 
           console.error(
-            'Brit.Tuna: Add to cart failed.',
+            'GoldenGiza: Add to cart failed.',
             error
           );
 
@@ -5432,7 +5432,7 @@ pdThumbnailButtons.forEach(
         })
       );
     } catch (error) {
-      console.error('Brit.Tuna: Buy Now handoff failed.', error);
+      console.error('GoldenGiza: Buy Now handoff failed.', error);
       toast('Unable to start checkout. Please try again.');
       return;
     }
@@ -5659,7 +5659,7 @@ async function initializeWishlistUI() {
   } catch (error) {
 
     console.error(
-      'Brit.Tuna: Wishlist initialization failed.',
+      'GoldenGiza: Wishlist initialization failed.',
       error
     );
 
@@ -5713,7 +5713,7 @@ document.addEventListener(
     if (!wishlistAvailable()) {
 
       console.error(
-        'Brit.Tuna: Wishlist is unavailable.'
+        'GoldenGiza: Wishlist is unavailable.'
       );
 
 
@@ -5801,7 +5801,7 @@ document.addEventListener(
     } catch (error) {
 
       console.error(
-        'Brit.Tuna: Wishlist update failed.',
+        'GoldenGiza: Wishlist update failed.',
         error
       );
 
@@ -5876,7 +5876,7 @@ document.addEventListener(
     if (!window.BTCart) {
 
       console.error(
-        'Brit.Tuna: Cart is not available.'
+        'GoldenGiza: Cart is not available.'
       );
 
 
@@ -5979,7 +5979,7 @@ document.addEventListener(
     } catch (error) {
 
       console.error(
-        'Brit.Tuna: Add to cart failed.',
+        'GoldenGiza: Add to cart failed.',
         error
       );
 
@@ -6095,7 +6095,7 @@ document.addEventListener(
     } catch (error) {
 
       console.error(
-        'Brit.Tuna: Product initialization failed.',
+        'GoldenGiza: Product initialization failed.',
         error
       );
 
