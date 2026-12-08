@@ -1,5 +1,5 @@
 /* ==========================================================
-   BRIT.TUNA  MARKET UI  (adds the category strip, ribbon,
+   GOLDENGIZA  MARKET UI  (adds the category strip, ribbon,
    quick filters + sort row and discount badges).
    Nothing here changes your data or your existing code.
 ========================================================== */
