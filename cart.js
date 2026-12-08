@@ -1,5 +1,5 @@
 /* ==========================================================
-   cart.js — Brit.Tuna
+   cart.js — GoldenGiza
    Supabase-ready frontend cart
 
    IMPORTANT:
@@ -238,7 +238,7 @@
         });
     } catch (error) {
       console.error(
-        'Brit.Tuna: Could not read cart.',
+        'GoldenGiza: Could not read cart.',
         error
       );
 
@@ -307,7 +307,7 @@
       );
     } catch (error) {
       console.error(
-        'Brit.Tuna: Could not save cart.',
+        'GoldenGiza: Could not save cart.',
         error
       );
     }
@@ -328,7 +328,7 @@
       !window.BTProducts
     ) {
       console.error(
-        'Brit.Tuna: BTProducts is not available.'
+        'GoldenGiza: BTProducts is not available.'
       );
 
       return false;
@@ -342,7 +342,7 @@
         await window.BTProducts.load();
       } catch (error) {
         console.error(
-          'Brit.Tuna: Could not load products for cart.',
+          'GoldenGiza: Could not load products for cart.',
           error
         );
 
@@ -442,7 +442,7 @@
       !window.supabaseClient
     ) {
       console.error(
-        'Brit.Tuna: Supabase client is not available.'
+        'GoldenGiza: Supabase client is not available.'
       );
 
       return null;
@@ -456,7 +456,7 @@
 
       if (result.error) {
         console.error(
-          'Brit.Tuna: Session error:',
+          'GoldenGiza: Session error:',
           result.error
         );
 
@@ -470,7 +470,7 @@
       );
     } catch (error) {
       console.error(
-        'Brit.Tuna: Unable to check login session.',
+        'GoldenGiza: Unable to check login session.',
         error
       );
 
@@ -514,7 +514,7 @@
       );
     } catch (error) {
       console.error(
-        'Brit.Tuna: Could not save pending cart action.',
+        'GoldenGiza: Could not save pending cart action.',
         error
       );
     }
@@ -608,7 +608,7 @@
 
     if (!variant) {
       console.error(
-        'Brit.Tuna: Product variant not found.',
+        'GoldenGiza: Product variant not found.',
         {
           productId:
             productId,
@@ -754,7 +754,7 @@
 
     if (!variant) {
       console.error(
-        'Brit.Tuna: Invalid product or pack.',
+        'GoldenGiza: Invalid product or pack.',
         {
           productId:
             productId,
@@ -1709,7 +1709,7 @@
     );
 
     console.log(
-      'Brit.Tuna: Cart ready.'
+      'GoldenGiza: Cart ready.'
     );
   }
 
@@ -1906,7 +1906,7 @@
       initializeCart()
         .catch(function (error) {
           console.error(
-            'Brit.Tuna: Cart initialization failed.',
+            'GoldenGiza: Cart initialization failed.',
             error
           );
 
