@@ -693,3 +693,8 @@ body[data-page="login"] .auth-card,body[data-page="register"] .auth-card{
   color:#666;cursor:pointer;display:grid;place-items:center;border-radius:8px}
 .mk-pw-btn:hover{color:#111;background:#fff3c4}
 .mk-pw-btn:focus-visible{outline:2px solid #ffc700}
+
+/* GoldenGiza gold marquee */
+.mk-marquee{background:#0b0b0b !important;border:0 !important;border-bottom:1px solid #3a2f0a !important;padding:9px 0 !important;color:#e8c14a !important}
+.mk-marquee-set span{color:#e8c14a !important;background:linear-gradient(90deg,#f6e27a,#d4a017,#f6e27a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.02em}
+.mk-marquee-set span::after{background:#d4a017 !important;-webkit-text-fill-color:initial}
