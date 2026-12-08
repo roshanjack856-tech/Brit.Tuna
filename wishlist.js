@@ -93,7 +93,7 @@
         } catch (error) {
 
           console.error(
-            "Brit.Tuna wishlist listener error:",
+            "GoldenGiza wishlist listener error:",
             error
           );
 
@@ -151,7 +151,7 @@
     ) {
 
       console.error(
-        "Brit.Tuna wishlist session error:",
+        "GoldenGiza wishlist session error:",
         result.error
       );
 
@@ -256,7 +256,7 @@
     ) {
 
       console.error(
-        "Brit.Tuna wishlist load error:",
+        "GoldenGiza wishlist load error:",
         result.error
       );
 
@@ -509,7 +509,7 @@
 
 
       console.error(
-        "Brit.Tuna wishlist add error:",
+        "GoldenGiza wishlist add error:",
         result.error
       );
 
@@ -614,7 +614,7 @@
     ) {
 
       console.error(
-        "Brit.Tuna wishlist remove error:",
+        "GoldenGiza wishlist remove error:",
         result.error
       );
 
@@ -750,7 +750,7 @@
     } catch (error) {
 
       console.error(
-        "Brit.Tuna wishlist subscriber error:",
+        "GoldenGiza wishlist subscriber error:",
         error
       );
 
@@ -883,7 +883,7 @@
                     ) {
 
                       console.error(
-                        "Brit.Tuna wishlist reload error:",
+                        "GoldenGiza wishlist reload error:",
                         error
                       );
 
