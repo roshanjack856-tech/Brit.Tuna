@@ -454,7 +454,8 @@
   function offerPopup(all) {
     var onHome = /(^|\/)(index\.html)?$/.test(location.pathname);
     if (!onHome || !all || !all.length) return;
-    try { if (sessionStorage.getItem('bt_offer_shown')) return; } catch (e) {}
+    var today = new Date().toISOString().slice(0, 10);
+    try { if (localStorage.getItem('bt_offer_day') === today) return; } catch (e) {}
 
     var seen = store(true, SEEN_KEY);
     var views = store(true, VIEWS_KEY) || {};
@@ -466,15 +467,15 @@
 
     if (returning) {
       items = Object.keys(views).sort(function (a, b) { return views[b] - views[a]; })
-        .map(byId).filter(Boolean).slice(0, 5);
+        .map(byId).filter(Boolean).slice(0, 3);
     }
     if (returning && items.length) {
       kicker = 'PICKED FOR YOU'; title = 'Welcome back';
       text = 'Products you looked at most. Grab them before they are gone.';
     } else {
       items = all.filter(function (p) { return Number(p.discount) > 0 && (!P.productStockStatus || P.productStockStatus(p) !== 'out_of_stock'); })
-        .sort(function (a, b) { return b.discount - a.discount; }).slice(0, 5);
-      if (!items.length) items = all.slice(0, 5);
+        .sort(function (a, b) { return b.discount - a.discount; }).slice(0, 3);
+      if (!items.length) items = all.slice(0, 3);
       kicker = 'WELCOME OFFER'; title = 'New Customer Deals';
       text = 'Fresh peanuts, mango pickles, red chilli and rice at special prices. Cash on Delivery available.';
     }
@@ -521,7 +522,7 @@
     });
 
     setTimeout(function () {
-      try { sessionStorage.setItem('bt_offer_shown', '1'); } catch (e) {}
+      try { localStorage.setItem('bt_offer_day', today); } catch (e) {}
       document.body.appendChild(ov);
       document.addEventListener('keydown', esck);
       requestAnimationFrame(function () { ov.classList.add('is-on'); });
