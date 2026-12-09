@@ -63,7 +63,7 @@
     if ($('#mk-marquee')) return;
     var header = $('#site-header');
     if (!header || !header.firstChild) return;
-    var msgs = ['Cash on Delivery available', 'Fresh peanuts, mango pickles, red chilli &amp; rice', 'Direct from sellers \u2022 Quality checked', 'Order on WhatsApp for any help'];
+    var msgs = ['Cash on Delivery available', 'Fashion, footwear, groceries &amp; more', 'Shop from trusted sellers \u2022 Quality checked', 'Order on WhatsApp for any help'];
     var one = msgs.map(function (m) { return '<span>' + m + '</span>'; }).join('');
     var bar = document.createElement('div');
     bar.id = 'mk-marquee';
@@ -291,37 +291,41 @@
       document.head.appendChild(l);
     }
     var I = 'https://images.unsplash.com/photo-';
+    var FB = I + '1542838132-92c53300491e?auto=format&fit=crop&w=600&q=70';
+    function img(id, w, alt, cls) {
+      return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + I + id + '?auto=format&fit=crop&w=' + w + '&q=70" alt="' + alt + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + FB + '\'">';
+    }
     var curve = '<svg class="gg-curve" viewBox="0 0 240 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 Q120 0 238 6" fill="none" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/></svg>';
-    function cat(href, img, name) {
-      return '<a class="gg-brand" href="' + href + '"><img src="' + I + img + '?auto=format&fit=crop&w=400&q=70" alt="' + name + '" loading="lazy"><span>' + name + '</span></a>';
+    function cat(href, id, name) {
+      return '<a class="gg-brand" href="' + href + '">' + img(id, 400, name) + '<span>' + name + '</span></a>';
     }
     var s1 = '<section class="gg-sec gg-brands"><div class="container gg-two">' +
-      '<div class="gg-left gg-fx gg-l"><span class="gg-script">Our Range</span>' +
-      '<h2 class="gg-h">Discover Our Products</h2>' + curve +
+      '<div class="gg-left gg-fx gg-l"><span class="gg-script">Marketplace</span>' +
+      '<h2 class="gg-h">Shop By Category</h2>' + curve +
       '<div class="gg-grid">' +
-      cat('products.html?category=peanuts', '1567892320421-1c657571ea4a', 'Peanuts') +
-      cat('products.html?category=mango-pickles', '1601050690597-df0568f70950', 'Mango Pickles') +
-      cat('products.html?category=red-chilli', '1588252303782-cb80119abd6d', 'Red Chilli') +
-      cat('products.html?category=rice', '1586201375761-83865001e31c', 'Rice') +
-      cat('shop.html', '1542838132-92c53300491e', 'All Products') +
-      cat('contact.html', '1556911220-bff31c812dba', 'Bulk Orders') +
+      cat('shop.html', '1521572163474-6864f9cf17ab', 'T-Shirts &amp; Fashion') +
+      cat('shop.html', '1542291026-7eec264c27ff', 'Shoes &amp; Footwear') +
+      cat('shop.html', '1542838132-92c53300491e', 'Groceries &amp; Food') +
+      cat('shop.html', '1505740420928-5e560c06d30e', 'Electronics') +
+      cat('shop.html', '1556909114-f6e7ad7d3136', 'Home &amp; Living') +
+      cat('shop.html', '1596462502278-27bfdc403348', 'Beauty &amp; Care') +
       '</div></div>' +
-      '<div class="gg-photo gg-fx gg-r"><img class="gg-big" src="' + I + '1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=70" alt="Fresh produce" loading="lazy">' +
-      '<img class="gg-small" src="' + I + '1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=70" alt="Fresh from the field" loading="lazy"></div>' +
+      '<div class="gg-photo gg-fx gg-r">' + img('1441986300917-64674bd600d8', 900, 'Shop from many sellers', 'gg-big') +
+      img('1523275335684-37898b6baf30', 400, 'Latest arrivals', 'gg-small') + '</div>' +
       '</div></section>';
-    var s2 = '<section class="gg-sec gg-recipe" style="--bg:url(\'' + I + '1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=70\')">' +
-      '<div class="container"><div class="gg-card gg-fx gg-l"><span class="gg-script">Kitchen Ideas</span>' +
-      '<h2 class="gg-h">Cook Like A Chef!</h2>' + curve +
-      '<p>At GoldenGiza, we believe every meal can bring happiness. Pick fresh peanuts, tangy mango pickles, fiery red chilli and fragrant rice, and make everyday food special.</p>' +
-      '<a class="gg-btn" href="shop.html">Shop Now <span aria-hidden="true">&rarr;</span></a></div></div></section>';
-    var pts = [['01', 'Fresh Sourcing', 'Picked from trusted growers and sellers.'], ['02', 'Quality Checked', 'Every product is checked before dispatch.'], ['03', 'Cash on Delivery', 'Pay when your order reaches you.'], ['04', 'Direct from Sellers', 'Marketplace sellers, one easy checkout.']];
+    var s2 = '<section class="gg-sec gg-recipe" style="--bg:url(\'' + I + '1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=70\')">' +
+      '<div class="container"><div class="gg-card gg-fx gg-l"><span class="gg-script">Many Sellers, One Place</span>' +
+      '<h2 class="gg-h">Everything You Need!</h2>' + curve +
+      '<p>GoldenGiza brings trusted sellers together. Find fashion, shoes, groceries, electronics and home essentials, all in one marketplace with easy checkout and Cash on Delivery.</p>' +
+      '<a class="gg-btn" href="shop.html">Start Shopping <span aria-hidden="true">&rarr;</span></a></div></div></section>';
+    var pts = [['01', 'Wide Choice', 'Fashion, footwear, food and more from many sellers.'], ['02', 'Quality Checked', 'Sellers are approved before they list products.'], ['03', 'Cash on Delivery', 'Pay when your order reaches you.'], ['04', 'Easy Checkout', 'One cart, even with products from different sellers.']];
     var s3 = '<section class="gg-sec gg-why"><div class="container gg-two">' +
       '<div class="gg-left gg-fx gg-l"><span class="gg-script">Why GoldenGiza</span>' +
-      '<h2 class="gg-h">Quality You Can Trust</h2>' + curve +
+      '<h2 class="gg-h">Shop With Confidence</h2>' + curve +
       '<div class="gg-pts">' + pts.map(function (p) {
         return '<div class="gg-pt"><b>' + p[0] + '</b><strong>' + p[1] + '</strong><span>' + p[2] + '</span></div>';
       }).join('') + '</div></div>' +
-      '<div class="gg-photo gg-fx gg-r"><img class="gg-big gg-tall" src="' + I + '1599490659213-e2b9527bd087?auto=format&fit=crop&w=900&q=70" alt="Quality products" loading="lazy"></div>' +
+      '<div class="gg-photo gg-fx gg-r">' + img('1607082349566-187342175e2f', 900, 'Happy shopping', 'gg-big gg-tall') + '</div>' +
       '</div></section>';
     var wrap = document.createElement('div');
     wrap.id = 'gg-story';
@@ -333,9 +337,9 @@
     var o = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('gg-in'); o.unobserve(e.target); } });
     }, { threshold: 0.15 });
-    for (var j = 0; j < nodes.length; j++) {
-      nodes[j].style.setProperty('--d', (j % 6) * 90 + 'ms');
-      o.observe(nodes[j]);
+    for (var k = 0; k < nodes.length; k++) {
+      nodes[k].style.setProperty('--d', (k % 6) * 90 + 'ms');
+      o.observe(nodes[k]);
     }
   }
 
