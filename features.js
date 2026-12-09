@@ -23,6 +23,8 @@
   };
   var esc = U.escapeHtml;
   var RECENT_KEY = 'bt_recent_v1';
+  var VIEWS_KEY = 'bt_views_v1';
+  var SEEN_KEY = 'bt_seen_v1';
 
   /* ---------- tiny helpers ---------- */
 
@@ -197,6 +199,7 @@
       var ids = recentIds().filter(function (x) { return String(x) !== String(current.id); });
       ids.unshift(String(current.id));
       store(false, RECENT_KEY, ids.slice(0, 12));
+      var vc = store(true, VIEWS_KEY) || {}; vc[String(current.id)] = (Number(vc[String(current.id)]) || 0) + 1; store(false, VIEWS_KEY, vc);
     }
 
     var show = recentIds().filter(function (id) { return !current || String(id) !== String(current.id); });
@@ -442,6 +445,89 @@
     });
   }
 
+
+  /* ==========================================================
+     OFFER POPUP (home page): new visitors -> welcome offers,
+     returning visitors -> most-viewed products
+  ========================================================== */
+
+  function offerPopup(all) {
+    var onHome = /(^|\/)(index\.html)?$/.test(location.pathname);
+    if (!onHome || !all || !all.length) return;
+    try { if (sessionStorage.getItem('bt_offer_shown')) return; } catch (e) {}
+
+    var seen = store(true, SEEN_KEY);
+    var views = store(true, VIEWS_KEY) || {};
+    var returning = !!seen;
+    store(false, SEEN_KEY, 1);
+
+    function byId(id) { return all.filter(function (p) { return String(p.id) === String(id); })[0]; }
+    var items = [], title, kicker, text;
+
+    if (returning) {
+      items = Object.keys(views).sort(function (a, b) { return views[b] - views[a]; })
+        .map(byId).filter(Boolean).slice(0, 5);
+    }
+    if (returning && items.length) {
+      kicker = 'PICKED FOR YOU'; title = 'Welcome back';
+      text = 'Products you looked at most. Grab them before they are gone.';
+    } else {
+      items = all.filter(function (p) { return Number(p.discount) > 0 && (!P.productStockStatus || P.productStockStatus(p) !== 'out_of_stock'); })
+        .sort(function (a, b) { return b.discount - a.discount; }).slice(0, 5);
+      if (!items.length) items = all.slice(0, 5);
+      kicker = 'WELCOME OFFER'; title = 'New Customer Deals';
+      text = 'Fresh peanuts, mango pickles, red chilli and rice at special prices. Cash on Delivery available.';
+    }
+    if (!items.length) return;
+
+    var rows = items.map(function (p) {
+      var pack = (P.firstAvailablePack && P.firstAvailablePack(p)) || (p.packs || [])[0] || {};
+      var mrp = Number(pack.price) || 0;
+      var sale = priceOf(p, pack);
+      var off = Number(p.discount) > 0 ? '<span class="ft-op-off">' + Math.round(p.discount) + '% off</span>' : '';
+      var old = sale < mrp ? '<s>' + esc(U.formatINR(mrp)) + '</s>' : '';
+      return '<div class="ft-op-item">' +
+        '<a href="' + P.productUrl(p) + '"><img src="' + esc(P.imageFor(p)) + '" alt="' + esc(p.name) + '" width="80" height="80" loading="lazy"></a>' +
+        '<div class="ft-op-info"><a class="ft-op-name" href="' + P.productUrl(p) + '">' + esc(p.name) + '</a>' +
+        '<span class="ft-op-pack">' + esc(pack.label || '') + '</span>' +
+        '<div class="ft-op-row"><b>' + esc(U.formatINR(sale)) + '</b>' + old + off +
+        '<button type="button" class="ft-op-add" data-id="' + esc(p.id) + '" data-pack="' + esc(pack.id || '') + '">ADD</button></div></div></div>';
+    }).join('');
+
+    var ov = document.createElement('div');
+    ov.className = 'ft-op';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-label', title);
+    ov.innerHTML = '<div class="ft-op-box">' +
+      '<button type="button" class="ft-op-x" aria-label="Close">&times;</button>' +
+      '<div class="ft-op-kick">' + kicker + '</div><h2 class="ft-op-title">' + title + '</h2>' +
+      '<p class="ft-op-text">' + text + '</p><div class="ft-op-list">' + rows + '</div>' +
+      '<a class="ft-op-all" href="shop.html">EXPLORE ALL</a></div>';
+
+    function close() { ov.classList.remove('is-on'); setTimeout(function () { ov.remove(); }, 250); document.removeEventListener('keydown', esck); }
+    function esck(e) { if (e.key === 'Escape') close(); }
+
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov || e.target.closest('.ft-op-x')) return close();
+      var b = e.target.closest('.ft-op-add');
+      if (!b) return;
+      if (!window.BTCart || !window.BTCart.add) { toast('Cart is not ready yet'); return; }
+      b.disabled = true;
+      Promise.resolve(window.BTCart.add(b.getAttribute('data-id'), b.getAttribute('data-pack'), 1)).then(function (ok) {
+        b.disabled = false;
+        if (ok !== false) { b.textContent = 'ADDED'; b.classList.add('is-done'); toast('Added to cart'); }
+      });
+    });
+
+    setTimeout(function () {
+      try { sessionStorage.setItem('bt_offer_shown', '1'); } catch (e) {}
+      document.body.appendChild(ov);
+      document.addEventListener('keydown', esck);
+      requestAnimationFrame(function () { ov.classList.add('is-on'); });
+    }, 1500);
+  }
+
   /* ==========================================================
      START
   ========================================================== */
@@ -452,6 +538,7 @@
 
     loadProducts().then(function (all) {
       mountRecent(all);
+      offerPopup(all);
       decorateCards();
       setupDetails();
     });
