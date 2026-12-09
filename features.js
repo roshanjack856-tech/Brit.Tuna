@@ -477,7 +477,7 @@
         .sort(function (a, b) { return b.discount - a.discount; }).slice(0, 3);
       if (!items.length) items = all.slice(0, 3);
       kicker = 'WELCOME OFFER'; title = 'New Customer Deals';
-      text = 'Fresh peanuts, mango pickles, red chilli and rice at special prices. Cash on Delivery available.';
+      text = 'Fashion, footwear, groceries and more from trusted sellers at special prices. Cash on Delivery available.';
     }
     if (!items.length) return;
 
