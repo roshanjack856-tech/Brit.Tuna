@@ -698,3 +698,51 @@ body[data-page="login"] .auth-card,body[data-page="register"] .auth-card{
 .mk-marquee{background:#0b0b0b !important;border:0 !important;border-bottom:1px solid #3a2f0a !important;padding:9px 0 !important;color:#e8c14a !important}
 .mk-marquee-set span{color:#e8c14a !important;background:linear-gradient(90deg,#f6e27a,#d4a017,#f6e27a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.02em}
 .mk-marquee-set span::after{background:#d4a017 !important;-webkit-text-fill-color:initial}
+
+/* ===== Home story sections ===== */
+.gg-sec{padding:56px 0;background:#f1f2f4}
+.gg-two{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center}
+.gg-script{font-family:'Dancing Script',cursive;font-size:30px;font-weight:700;color:#b8860b;display:block;line-height:1}
+.gg-h{margin:6px 0 8px;font-size:clamp(28px,4vw,44px);font-weight:800;line-height:1.1;color:#111}
+.gg-curve{display:block;width:240px;height:10px;margin-bottom:22px}
+.gg-curve path{stroke-dasharray:260;stroke-dashoffset:260}
+.gg-in .gg-curve path{animation:ggDraw 1s .3s ease forwards}
+@keyframes ggDraw{to{stroke-dashoffset:0}}
+.gg-grid{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:18px;overflow:hidden}
+.gg-brand{position:relative;aspect-ratio:1;display:flex;align-items:flex-end;justify-content:center;border:1px solid #f0f0f0;overflow:hidden;text-decoration:none;opacity:0;transform:scale(.92);transition:opacity .5s var(--d,0ms),transform .5s var(--d,0ms)}
+.gg-brand.gg-in{opacity:1;transform:none}
+.gg-brand img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gg-brand::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.75))}
+.gg-brand span{position:relative;z-index:1;color:#fff;font-weight:700;font-size:14px;padding:0 6px 12px;text-align:center}
+.gg-brand:hover img{transform:scale(1.1)}
+.gg-photo{position:relative}
+.gg-big{width:100%;height:440px;object-fit:cover;border-radius:22px;display:block;transition:transform .6s}
+.gg-tall{height:460px}
+.gg-photo:hover .gg-big{transform:scale(1.02)}
+.gg-small{position:absolute;left:-40px;bottom:36px;width:190px;height:190px;object-fit:cover;border-radius:20px;border:5px solid #f1f2f4;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:ggFloat 5s ease-in-out infinite}
+@keyframes ggFloat{50%{transform:translateY(-8px)}}
+.gg-recipe{background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),var(--bg) center/cover;padding:70px 0}
+.gg-card{background:#fff;border-radius:22px;padding:34px;max-width:470px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.gg-card p{color:#444;line-height:1.6;margin:0 0 22px;font-size:16px}
+.gg-btn{display:inline-flex;align-items:center;gap:10px;background:#111;color:#f6d36b;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
+.gg-btn:hover{background:#b8860b;color:#fff;transform:translateX(4px)}
+.gg-pts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gg-pt{background:#fff;border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:4px;opacity:0;transform:translateY(24px);transition:opacity .5s var(--d,0ms),transform .5s var(--d,0ms),box-shadow .2s}
+.gg-pt.gg-in{opacity:1;transform:none}
+.gg-pt:hover{box-shadow:0 10px 26px rgba(0,0,0,.12)}
+.gg-pt b{font:700 40px/1 Cinzel,Georgia,serif;background:linear-gradient(180deg,#f6e27a,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gg-pt strong{font-size:16px;color:#111}
+.gg-pt span{font-size:13px;color:#666;line-height:1.4}
+.gg-fx{opacity:0;transition:opacity .8s var(--d,0ms),transform .8s var(--d,0ms)}
+.gg-fx.gg-l{transform:translateX(-50px)}
+.gg-fx.gg-r{transform:translateX(50px)}
+.gg-fx.gg-in{opacity:1;transform:none}
+@media (max-width:860px){
+  .gg-two{grid-template-columns:1fr;gap:26px}
+  .gg-big,.gg-tall{height:300px}
+  .gg-small{left:10px;width:120px;height:120px;bottom:-20px}
+  .gg-sec{padding:38px 0}
+  .gg-recipe{padding:44px 0}
+  .gg-card{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){.gg-fx,.gg-pt,.gg-brand{opacity:1;transform:none;transition:none}.gg-small{animation:none}.gg-curve path{stroke-dashoffset:0;animation:none}}
