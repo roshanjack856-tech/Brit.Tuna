@@ -14,7 +14,7 @@
    ========================================================== */
 
 /* GoldenGiza logo (gold pyramid mark + wordmark) */
-var GG_LOGO = "<span class=\"gg-logo\"><svg class=\"gg-mark\" viewBox=\"0 0 64 64\" width=\"40\" height=\"40\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"ggG\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fbe9a0\"/><stop offset=\".5\" stop-color=\"#e2b93b\"/><stop offset=\"1\" stop-color=\"#9c7a1a\"/></linearGradient></defs><circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"none\" stroke=\"url(#ggG)\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"14\" r=\"4.6\" fill=\"url(#ggG)\"/><polygon points=\"32,22 11,50 53,50\" fill=\"url(#ggG)\"/><g stroke=\"#111\" stroke-width=\"1.5\" stroke-linecap=\"round\"><line x1=\"26.3\" y1=\"30\" x2=\"37.7\" y2=\"30\"/><line x1=\"20.6\" y1=\"38\" x2=\"43.4\" y2=\"38\"/><line x1=\"14.9\" y1=\"46\" x2=\"49.1\" y2=\"46\"/><line x1=\"32\" y1=\"30\" x2=\"32\" y2=\"38\"/><line x1=\"26\" y1=\"38\" x2=\"26\" y2=\"46\"/><line x1=\"38\" y1=\"38\" x2=\"38\" y2=\"46\"/></g><line x1=\"13\" y1=\"54\" x2=\"51\" y2=\"54\" stroke=\"url(#ggG)\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><span class=\"gg-text\"><span class=\"gg-word\">GOLDENGIZA</span><span class=\"gg-tag\"><i></i>FROM INDIA'S FIELDS<i></i></span></span></span>";
+var GG_LOGO = "<span class=\"gg-logo\"><svg class=\"gg-mark\" viewBox=\"0 0 64 64\" width=\"40\" height=\"40\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"ggG\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fbe9a0\"/><stop offset=\".5\" stop-color=\"#e2b93b\"/><stop offset=\"1\" stop-color=\"#9c7a1a\"/></linearGradient></defs><circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"none\" stroke=\"url(#ggG)\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"14\" r=\"4.6\" fill=\"url(#ggG)\"/><polygon points=\"32,22 11,50 53,50\" fill=\"url(#ggG)\"/><g stroke=\"#111\" stroke-width=\"1.5\" stroke-linecap=\"round\"><line x1=\"26.3\" y1=\"30\" x2=\"37.7\" y2=\"30\"/><line x1=\"20.6\" y1=\"38\" x2=\"43.4\" y2=\"38\"/><line x1=\"14.9\" y1=\"46\" x2=\"49.1\" y2=\"46\"/><line x1=\"32\" y1=\"30\" x2=\"32\" y2=\"38\"/><line x1=\"26\" y1=\"38\" x2=\"26\" y2=\"46\"/><line x1=\"38\" y1=\"38\" x2=\"38\" y2=\"46\"/></g><line x1=\"13\" y1=\"54\" x2=\"51\" y2=\"54\" stroke=\"url(#ggG)\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><span class=\"gg-text\"><span class=\"gg-word\">GOLDENGIZA</span><span class=\"gg-tag\"><i></i>INDIA'S MARKETPLACE<i></i></span></span></span>";
 
 (function () {
 
@@ -295,7 +295,7 @@ var GG_LOGO = "<span class=\"gg-logo\"><svg class=\"gg-mark\" viewBox=\"0 0 64 6
             'id="header-search" ' +
             'type="search" ' +
             'name="q" ' +
-            'placeholder="Search peanuts, pickles, chilli, rice" ' +
+            'placeholder="Search products, brands and sellers" ' +
             'autocomplete="off">' +
 
           '<button type="submit" aria-label="Search">' +
