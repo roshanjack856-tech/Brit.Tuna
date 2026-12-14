@@ -207,3 +207,11 @@
   .hb-slide.is-active, .hb-slide.is-active .hb-img, .hb-slide.is-active .hb-copy > *,
   .reel-slide.is-active, .reel-slide.is-active .rs-word, .reel-slide.is-active .reel-copy .btn { animation: none !important; }
 }
+
+
+/* banner, tiles and the two boxes fill the whole white frame */
+body[data-page="home"] .promo-sec > .container {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  overflow: hidden;
+}
