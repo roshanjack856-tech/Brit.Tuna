@@ -4,16 +4,13 @@
    2. Two lower boxes: "giant word + product" showcase style
    ========================================================== */
 
-/* the old rotating photo behind the hero is not used now */
-body[data-page="home"] .bg-slides { display: none !important; }
-
 .sr-only-h {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
 /* ---------- 1. TOP BOX ---------- */
-.hb { padding: 22px 0 8px; }
+.hb { margin-bottom: 22px; }
 
 .hb-box {
   position: relative;
@@ -131,8 +128,6 @@ body[data-page="home"] .bg-slides { display: none !important; }
   display: inline-block; border-bottom: 2px solid #ffc700; padding-bottom: 2px;
   font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
 }
-
-.trust-strip { margin-top: 26px !important; }
 
 /* ---------- 2. LOWER TWO BOXES (showcase style) ---------- */
 .promo-row .reel {
