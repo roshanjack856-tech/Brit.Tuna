@@ -446,6 +446,169 @@
   }
 
 
+
+  /* ==========================================================
+     WELCOME LOGIN (home page, first visit only)
+     Mobile number OTP  +  Continue with Google.
+     Not shown to logged-in users. Shown once per browser.
+     (The offer popup waits until this one is closed.)
+  ========================================================== */
+
+  var WELCOME_KEY = 'gg_welcome_v1';
+
+  function welcomeLogin() {
+    var onHome = /(^|\/)(index\.html)?$/.test(location.pathname);
+    if (!onHome) return;
+    try { if (localStorage.getItem(WELCOME_KEY)) return; } catch (e) { return; }
+
+    window.__ggWelcome = true;                       // offer popup waits for us
+    function done() { window.__ggWelcome = false; document.dispatchEvent(new Event('gg-welcome-closed')); }
+
+    var sb = window.supabaseClient;
+    if (!sb || !sb.auth) { done(); return; }
+
+    sb.auth.getSession().then(function (r) {
+      var has = r && r.data && r.data.session;
+      if (has) { try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) {} done(); return; }
+      setTimeout(function () { open(); }, 1200);
+    }).catch(done);
+
+    function open() {
+      try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) {}
+      var phone = '';
+      var timer = null;
+
+      var ov = document.createElement('div');
+      ov.className = 'gw-ov';
+      ov.setAttribute('role', 'dialog');
+      ov.setAttribute('aria-modal', 'true');
+      ov.setAttribute('aria-label', 'Log in or sign up');
+      ov.innerHTML =
+        '<div class="gw-box">' +
+          '<button type="button" class="gw-x" aria-label="Close">&times;</button>' +
+          '<div class="gw-body">' +
+            '<h2 class="gw-title">LOG IN / SIGN UP</h2>' +
+            '<p class="gw-sub">Join now for a seamless shopping experience</p>' +
+            '<ul class="gw-list"><li>Easy order tracking</li><li>Save your cart and wishlist</li><li>Deals for new customers</li></ul>' +
+
+            '<form class="gw-step gw-step-phone" novalidate>' +
+              '<label class="gw-label" for="gw-phone">MOBILE NUMBER*</label>' +
+              '<div class="gw-field"><span>+91</span><input id="gw-phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="Enter 10 digit mobile number"></div>' +
+              '<p class="gw-note">By continuing, I agree to the <a href="privacy-policy.html">Privacy Policy</a>.</p>' +
+              '<button type="submit" class="gw-btn">GET OTP</button>' +
+            '</form>' +
+
+            '<form class="gw-step gw-step-otp" novalidate hidden>' +
+              '<label class="gw-label" for="gw-otp">ENTER OTP SENT TO <b class="gw-num"></b></label>' +
+              '<div class="gw-field"><input id="gw-otp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 digit OTP"></div>' +
+              '<p class="gw-note"><button type="button" class="gw-link gw-change">Change number</button> &middot; <button type="button" class="gw-link gw-resend" disabled>Resend OTP</button></p>' +
+              '<button type="submit" class="gw-btn">VERIFY &amp; CONTINUE</button>' +
+            '</form>' +
+
+            '<p class="gw-msg" role="status" aria-live="polite"></p>' +
+          '</div>' +
+          '<div class="gw-or"><span>OR</span>' +
+            '<button type="button" class="gw-google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> Continue with Google</button>' +
+          '</div>' +
+          '<div class="gw-foot">Prefer email? <a href="login.html">Login</a> &middot; <a href="register.html">Create account</a> &middot; <button type="button" class="gw-link gw-skip">Continue browsing</button></div>' +
+        '</div>';
+
+      var $ = function (s) { return ov.querySelector(s); };
+      var msg = $('.gw-msg');
+      function say(t, bad) { msg.textContent = t || ''; msg.className = 'gw-msg' + (bad ? ' is-bad' : ''); }
+
+      function close() {
+        clearInterval(timer);
+        ov.classList.remove('is-on');
+        document.removeEventListener('keydown', esck);
+        setTimeout(function () { ov.remove(); done(); }, 250);
+      }
+      function esck(e) { if (e.key === 'Escape') close(); }
+
+      function friendly(err) {
+        var m = String((err && err.message) || '').toLowerCase();
+        if (m.indexOf('provider') > -1 || m.indexOf('sms') > -1 || m.indexOf('unsupported') > -1 || m.indexOf('not enabled') > -1)
+          return 'Mobile OTP is not switched on yet. Please continue with Google or use email.';
+        if (m.indexOf('rate') > -1 || m.indexOf('too many') > -1 || m.indexOf('seconds') > -1) return 'Please wait a little before asking for another OTP.';
+        if (m.indexOf('expired') > -1 || m.indexOf('invalid') > -1 || m.indexOf('token') > -1) return 'That OTP is wrong or expired. Please try again.';
+        return (err && err.message) || 'Something went wrong. Please try again.';
+      }
+
+      function countdown() {
+        var b = $('.gw-resend'), n = 30;
+        b.disabled = true; b.textContent = 'Resend OTP in ' + n + 's';
+        clearInterval(timer);
+        timer = setInterval(function () {
+          n--;
+          if (n <= 0) { clearInterval(timer); b.disabled = false; b.textContent = 'Resend OTP'; }
+          else b.textContent = 'Resend OTP in ' + n + 's';
+        }, 1000);
+      }
+
+      function sendOtp(btn) {
+        say('');
+        if (btn) btn.disabled = true;
+        return sb.auth.signInWithOtp({ phone: '+91' + phone, options: { channel: 'sms' } }).then(function (r) {
+          if (btn) btn.disabled = false;
+          if (r.error) { say(friendly(r.error), true); return false; }
+          return true;
+        }).catch(function (e) { if (btn) btn.disabled = false; say(friendly(e), true); return false; });
+      }
+
+      $('.gw-step-phone').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = $('#gw-phone').value.replace(/\D/g, '');
+        if (!/^[6-9]\d{9}$/.test(v)) { say('Enter a valid 10 digit mobile number.', true); return; }
+        phone = v;
+        var btn = $('.gw-step-phone .gw-btn'); btn.textContent = 'SENDING…';
+        sendOtp(btn).then(function (ok) {
+          btn.textContent = 'GET OTP';
+          if (!ok) return;
+          $('.gw-num').textContent = '+91 ' + phone;
+          $('.gw-step-phone').hidden = true; $('.gw-step-otp').hidden = false;
+          countdown(); $('#gw-otp').focus();
+        });
+      });
+
+      $('.gw-step-otp').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var t = $('#gw-otp').value.replace(/\D/g, '');
+        if (t.length < 6) { say('Enter the 6 digit OTP.', true); return; }
+        var btn = $('.gw-step-otp .gw-btn'); btn.disabled = true; btn.textContent = 'VERIFYING…'; say('');
+        sb.auth.verifyOtp({ phone: '+91' + phone, token: t, type: 'sms' }).then(function (r) {
+          if (r.error) { btn.disabled = false; btn.innerHTML = 'VERIFY &amp; CONTINUE'; say(friendly(r.error), true); return; }
+          say('Logged in. Welcome to GoldenGiza!');
+          setTimeout(function () { location.reload(); }, 700);
+        }).catch(function (er) { btn.disabled = false; btn.innerHTML = 'VERIFY &amp; CONTINUE'; say(friendly(er), true); });
+      });
+
+      $('.gw-change').addEventListener('click', function () {
+        clearInterval(timer); say('');
+        $('.gw-step-otp').hidden = true; $('.gw-step-phone').hidden = false; $('#gw-phone').focus();
+      });
+      $('.gw-resend').addEventListener('click', function () {
+        sendOtp(null).then(function (ok) { if (ok) { say('OTP sent again.'); countdown(); } });
+      });
+
+      $('.gw-google').addEventListener('click', function () {
+        var b = this; b.disabled = true; say('');
+        sb.auth.signInWithOAuth({
+          provider: 'google',
+          options: { redirectTo: location.origin + '/login.html', queryParams: { prompt: 'select_account' } }
+        }).then(function (r) { if (r.error) { b.disabled = false; say(friendly(r.error), true); } })
+          .catch(function (er) { b.disabled = false; say(friendly(er), true); });
+      });
+
+      $('#gw-phone').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); });
+      $('#gw-otp').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); });
+      ov.addEventListener('click', function (e) { if (e.target === ov || e.target.closest('.gw-x') || e.target.closest('.gw-skip')) close(); });
+      document.addEventListener('keydown', esck);
+
+      document.body.appendChild(ov);
+      requestAnimationFrame(function () { ov.classList.add('is-on'); $('#gw-phone').focus(); });
+    }
+  }
+
   /* ==========================================================
      OFFER POPUP (home page): new visitors -> welcome offers,
      returning visitors -> most-viewed products
@@ -454,6 +617,10 @@
   function offerPopup(all) {
     var onHome = /(^|\/)(index\.html)?$/.test(location.pathname);
     if (!onHome || !all || !all.length) return;
+    if (window.__ggWelcome) {            // first-visit login box is open: show offers after it closes
+      document.addEventListener('gg-welcome-closed', function () { offerPopup(all); }, { once: true });
+      return;
+    }
     var today = new Date().toISOString().slice(0, 10);
     try { if (localStorage.getItem('bt_offer_day') === today) return; } catch (e) {}
 
@@ -535,6 +702,7 @@
 
   function start() {
     setupTop();
+    welcomeLogin();
     if (!P) return;
 
     loadProducts().then(function (all) {
