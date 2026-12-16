@@ -229,3 +229,8 @@ body[data-page="home"] .hb-tiles{margin-top:0;gap:0}
 body[data-page="home"] .hb-tile{border-radius:0}
 body[data-page="home"] .promo-row{gap:0}
 body[data-page="home"] .promo-row > *{border-radius:0}
+
+/* no gaps: remove gold side strip and the hero's rounded bottom corners */
+.hb-gold{display:none !important}
+body[data-page="home"] .hero{border-radius:0 !important}
+body[data-page="home"] .promo-sec{margin-top:0 !important}
