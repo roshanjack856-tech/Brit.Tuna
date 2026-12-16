@@ -1,5 +1,5 @@
 /* ==========================================================
-   cart.js — GoldenGiza
+   cart.js — RexBazaar
    Supabase-ready frontend cart
 
    IMPORTANT:
@@ -238,7 +238,7 @@
         });
     } catch (error) {
       console.error(
-        'GoldenGiza: Could not read cart.',
+        'RexBazaar: Could not read cart.',
         error
       );
 
@@ -307,7 +307,7 @@
       );
     } catch (error) {
       console.error(
-        'GoldenGiza: Could not save cart.',
+        'RexBazaar: Could not save cart.',
         error
       );
     }
@@ -328,7 +328,7 @@
       !window.BTProducts
     ) {
       console.error(
-        'GoldenGiza: BTProducts is not available.'
+        'RexBazaar: BTProducts is not available.'
       );
 
       return false;
@@ -342,7 +342,7 @@
         await window.BTProducts.load();
       } catch (error) {
         console.error(
-          'GoldenGiza: Could not load products for cart.',
+          'RexBazaar: Could not load products for cart.',
           error
         );
 
@@ -442,7 +442,7 @@
       !window.supabaseClient
     ) {
       console.error(
-        'GoldenGiza: Supabase client is not available.'
+        'RexBazaar: Supabase client is not available.'
       );
 
       return null;
@@ -456,7 +456,7 @@
 
       if (result.error) {
         console.error(
-          'GoldenGiza: Session error:',
+          'RexBazaar: Session error:',
           result.error
         );
 
@@ -470,7 +470,7 @@
       );
     } catch (error) {
       console.error(
-        'GoldenGiza: Unable to check login session.',
+        'RexBazaar: Unable to check login session.',
         error
       );
 
@@ -514,7 +514,7 @@
       );
     } catch (error) {
       console.error(
-        'GoldenGiza: Could not save pending cart action.',
+        'RexBazaar: Could not save pending cart action.',
         error
       );
     }
@@ -608,7 +608,7 @@
 
     if (!variant) {
       console.error(
-        'GoldenGiza: Product variant not found.',
+        'RexBazaar: Product variant not found.',
         {
           productId:
             productId,
@@ -754,7 +754,7 @@
 
     if (!variant) {
       console.error(
-        'GoldenGiza: Invalid product or pack.',
+        'RexBazaar: Invalid product or pack.',
         {
           productId:
             productId,
@@ -1709,7 +1709,7 @@
     );
 
     console.log(
-      'GoldenGiza: Cart ready.'
+      'RexBazaar: Cart ready.'
     );
   }
 
@@ -1906,7 +1906,7 @@
       initializeCart()
         .catch(function (error) {
           console.error(
-            'GoldenGiza: Cart initialization failed.',
+            'RexBazaar: Cart initialization failed.',
             error
           );
 
