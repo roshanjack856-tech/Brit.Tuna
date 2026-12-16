@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FAQs | Brit.Tuna</title>
-  <meta name="description" content="Frequently asked questions about Brit.Tuna products, shipping, bulk orders, payments and returns.">
-  <meta name="theme-color" content="#1f5a3a">
+  <title>FAQs | RexBazaar</title>
+  <meta name="description" content="Frequently asked questions about RexBazaar products, shipping, bulk orders, payments and returns.">
+  <meta name="theme-color" content="#111111">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
@@ -34,7 +34,75 @@
           with real policies before publishing.
         </p>
 
-        <!-- PRODUCTS -->
-        <h2>Products</h2>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Which products do you sell?</button>
+          <div class="faq-a" hidden><p>We sell peanuts, mango pickles, red chilli and rice, plus products from approved sellers and brands on our marketplace.</p></div>
+        </div>
 
-        <div
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Can I buy in bulk or wholesale?</button>
+          <div class="faq-a" hidden><p>Yes. Many products have larger pack sizes. For very large or business orders, please contact us before ordering. (Editable)</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">How can I pay?</button>
+          <div class="faq-a" hidden><p>Cash on delivery is available on eligible products. Online payment will be added later. (Editable)</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">How long does delivery take?</button>
+          <div class="faq-a" hidden><p>Delivery time depends on your location and the product. (Editable: add your real delivery times.)</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Do you deliver outside India?</button>
+          <div class="faq-a" hidden><p>Export orders are planned for the future. Please contact us to ask about your country. (Editable)</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Can I cancel or return an order?</button>
+          <div class="faq-a" hidden><p>Please read our Refund Policy page and contact us as soon as possible. (Editable: confirm your real policy.)</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">How do I track my order?</button>
+          <div class="faq-a" hidden><p>Log in and open My Orders to see the status of each order.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">How do I become a seller?</button>
+          <div class="faq-a" hidden><p>Create an account and send a seller application. Approved sellers can add their own products.</p></div>
+        </div>
+
+        <p><a class="btn btn-primary" href="contact.html">Ask us a question</a></p>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer is built by script.js -->
+
+  <!-- 1. SUPABASE LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- 2. CONFIGURATION -->
+  <script src="config.js"></script>
+
+  <!-- 3. SUPABASE CLIENT -->
+  <script src="supabase.js"></script>
+
+  <!-- 4. PRODUCT DATA -->
+  <script src="products.js"></script>
+
+  <!-- 5. CART -->
+  <script src="cart.js"></script>
+
+  <!-- 6. WISHLIST -->
+  <script src="wishlist.js"></script>
+
+  <!-- 7. SHARED HEADER / FOOTER / AUTHENTICATION -->
+  <script src="script.js"></script>
+
+</body>
+</html>
