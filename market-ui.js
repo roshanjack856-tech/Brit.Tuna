@@ -1,5 +1,5 @@
 /* ==========================================================
-   GOLDENGIZA  MARKET UI  (adds the category strip, ribbon,
+   REXBAZAAR  MARKET UI  (adds the category strip, ribbon,
    quick filters + sort row and discount badges).
    Nothing here changes your data or your existing code.
 ========================================================== */
@@ -278,7 +278,7 @@
   }
 
 
-  /* ---------- home story sections (Americana-style, GoldenGiza content) ---------- */
+  /* ---------- home story sections (Americana-style, RexBazaar content) ---------- */
   function homeStory() {
     if (document.body.getAttribute('data-page') !== 'home' || document.getElementById('gg-story')) return;
     var foot = document.getElementById('site-footer');
@@ -316,11 +316,11 @@
     var s2 = '<section class="gg-sec gg-recipe" style="--bg:url(\'' + I + '1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=70\')">' +
       '<div class="container"><div class="gg-card gg-fx gg-l"><span class="gg-script">Many Sellers, One Place</span>' +
       '<h2 class="gg-h">Everything You Need!</h2>' + curve +
-      '<p>GoldenGiza brings trusted sellers together. Find fashion, shoes, groceries, electronics and home essentials, all in one marketplace with easy checkout and Cash on Delivery.</p>' +
+      '<p>RexBazaar brings trusted sellers together. Find fashion, shoes, groceries, electronics and home essentials, all in one marketplace with easy checkout and Cash on Delivery.</p>' +
       '<a class="gg-btn" href="shop.html">Start Shopping <span aria-hidden="true">&rarr;</span></a></div></div></section>';
     var pts = [['01', 'Wide Choice', 'Fashion, footwear, food and more from many sellers.'], ['02', 'Quality Checked', 'Sellers are approved before they list products.'], ['03', 'Cash on Delivery', 'Pay when your order reaches you.'], ['04', 'Easy Checkout', 'One cart, even with products from different sellers.']];
     var s3 = '<section class="gg-sec gg-why"><div class="container gg-two">' +
-      '<div class="gg-left gg-fx gg-l"><span class="gg-script">Why GoldenGiza</span>' +
+      '<div class="gg-left gg-fx gg-l"><span class="gg-script">Why RexBazaar</span>' +
       '<h2 class="gg-h">Shop With Confidence</h2>' + curve +
       '<div class="gg-pts">' + pts.map(function (p) {
         return '<div class="gg-pt"><b>' + p[0] + '</b><strong>' + p[1] + '</strong><span>' + p[2] + '</span></div>';
