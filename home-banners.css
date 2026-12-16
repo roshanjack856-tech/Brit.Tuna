@@ -256,3 +256,9 @@ body[data-page="home"] .section:not(.promo-sec),
 body[data-page="home"] .section-alt,
 body[data-page="home"] .market-category-section,
 body[data-page="home"] .market-brands-section{padding-left:0 !important;padding-right:0 !important}
+
+/* animated category showcase (Masala / Chilli / Rice ...): edge to edge, no white space */
+html body[data-page="home"] .section.sc-section:not(.promo-sec) > .container{
+  padding:0 !important;max-width:none !important;width:100% !important;background:transparent !important;border-top:0 !important;
+}
+html body[data-page="home"] .sc-section .showcase{border-radius:0;box-shadow:none}
