@@ -234,3 +234,25 @@ body[data-page="home"] .promo-row > *{border-radius:0}
 .hb-gold{display:none !important}
 body[data-page="home"] .hero{border-radius:0 !important}
 body[data-page="home"] .promo-sec{margin-top:0 !important}
+
+/* every home section: full width, no side gaps, no gray gaps between them */
+body[data-page="home"] .section:not(.promo-sec),
+body[data-page="home"] .section-alt,
+body[data-page="home"] .market-category-section,
+body[data-page="home"] .market-brands-section{padding-top:0 !important;padding-bottom:0 !important;margin:0 !important}
+body[data-page="home"] .section:not(.promo-sec) > .container,
+body[data-page="home"] .section-alt > .container,
+body[data-page="home"] .market-category-section > .container,
+body[data-page="home"] .market-brands-section > .container{
+  width:100% !important;max-width:none !important;margin:0 !important;
+  border-radius:0 !important;box-shadow:none !important;
+  padding-left:max(16px,calc((100vw - 1240px)/2)) !important;
+  padding-right:max(16px,calc((100vw - 1240px)/2)) !important;
+  padding-top:36px !important;padding-bottom:36px !important;
+}
+body[data-page="home"] .section + .section > .container,
+body[data-page="home"] .section-alt + .section > .container{border-top:1px solid #eceef1}
+body[data-page="home"] .section:not(.promo-sec),
+body[data-page="home"] .section-alt,
+body[data-page="home"] .market-category-section,
+body[data-page="home"] .market-brands-section{padding-left:0 !important;padding-right:0 !important}
