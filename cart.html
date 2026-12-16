@@ -10,11 +10,11 @@
     content="width=device-width, initial-scale=1"
   >
 
-  <title>Your Cart | Brit.Tuna</title>
+  <title>Your Cart | RexBazaar</title>
 
   <meta
     name="description"
-    content="Review your Brit.Tuna shopping cart."
+    content="Review your RexBazaar shopping cart."
   >
 
   <meta
@@ -291,7 +291,7 @@
           if (!window.BTCart) {
 
             console.error(
-              'Brit.Tuna: Cart is not available.'
+              'RexBazaar: Cart is not available.'
             );
 
             return;
@@ -336,7 +336,7 @@
       } catch (error) {
 
         console.error(
-          'Brit.Tuna: Could not save checkout destination.',
+          'RexBazaar: Could not save checkout destination.',
           error
         );
 
@@ -356,7 +356,7 @@
       if (!window.supabaseClient) {
 
         console.error(
-          'Brit.Tuna: Supabase client is not available.'
+          'RexBazaar: Supabase client is not available.'
         );
 
         return false;
@@ -376,7 +376,7 @@
         if (result.error) {
 
           console.error(
-            'Brit.Tuna: Session check failed.',
+            'RexBazaar: Session check failed.',
             result.error
           );
 
@@ -396,7 +396,7 @@
 
 
         console.error(
-          'Brit.Tuna: Could not check customer session.',
+          'RexBazaar: Could not check customer session.',
           error
         );
 
@@ -435,7 +435,7 @@
       ) {
 
         console.error(
-          'Brit.Tuna: Cart system is not ready.'
+          'RexBazaar: Cart system is not ready.'
         );
 
         return;
@@ -501,7 +501,7 @@
         } catch (error) {
 
           console.error(
-            'Brit.Tuna: Could not clear previous destination.',
+            'RexBazaar: Could not clear previous destination.',
             error
           );
 
@@ -643,7 +643,7 @@
 
 
           console.error(
-            'Brit.Tuna: Checkout navigation failed.',
+            'RexBazaar: Checkout navigation failed.',
             error
           );
 
@@ -713,7 +713,7 @@
     ========================================== */
 
     console.log(
-      'Brit.Tuna: Cart page ready.'
+      'RexBazaar: Cart page ready.'
     );
 
   </script>
