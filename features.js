@@ -1,5 +1,5 @@
 /* ==========================================================
-   GOLDENGIZA  FEATURES  (batch 1)
+   REXBAZAAR  FEATURES  (batch 1)
    - Search suggestions
    - Recently viewed
    - Quick view popup
@@ -355,10 +355,10 @@
       s.textContent = 'Share';
       anchor.parentNode.insertBefore(s, anchor.nextSibling);
       s.addEventListener('click', function () {
-        var title = (document.title || 'GoldenGiza').replace(/\s*\|.*$/, '');
+        var title = (document.title || 'RexBazaar').replace(/\s*\|.*$/, '');
         var url = location.href;
         if (navigator.share) {
-          navigator.share({ title: title, text: title + ' – GoldenGiza', url: url }).catch(function () {});
+          navigator.share({ title: title, text: title + ' – RexBazaar', url: url }).catch(function () {});
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(function () { toast('Link copied'); }, function () { toast('Copy the link from the address bar'); });
         } else {
@@ -577,7 +577,7 @@
         var btn = $('.gw-step-otp .gw-btn'); btn.disabled = true; btn.textContent = 'VERIFYING…'; say('');
         sb.auth.verifyOtp({ phone: '+91' + phone, token: t, type: 'sms' }).then(function (r) {
           if (r.error) { btn.disabled = false; btn.innerHTML = 'VERIFY &amp; CONTINUE'; say(friendly(r.error), true); return; }
-          say('Logged in. Welcome to GoldenGiza!');
+          say('Logged in. Welcome to RexBazaar!');
           setTimeout(function () { location.reload(); }, 700);
         }).catch(function (er) { btn.disabled = false; btn.innerHTML = 'VERIFY &amp; CONTINUE'; say(friendly(er), true); });
       });
