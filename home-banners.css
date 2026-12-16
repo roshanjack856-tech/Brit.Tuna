@@ -216,5 +216,16 @@ body[data-page="home"] .promo-sec > .container {
   overflow: hidden;
 }
 
-/* black border around the whole second section (the marked frame) */
-body[data-page="home"] .promo-sec{border:3px solid #111;box-sizing:border-box;background:#f1f2f4}
+/* full-width: same size as the home hero (edge to edge, no frame) */
+body[data-page="home"] .promo-sec{padding-top:0 !important;background:transparent}
+body[data-page="home"] .promo-sec > .container{
+  width:100% !important;max-width:none !important;margin:0 !important;
+  padding:0 !important;background:transparent !important;box-shadow:none !important;
+  border-radius:0 !important;overflow:hidden;
+}
+body[data-page="home"] .hb{margin-bottom:0}
+body[data-page="home"] .hb-box{border-radius:0}
+body[data-page="home"] .hb-tiles{margin-top:0;gap:0}
+body[data-page="home"] .hb-tile{border-radius:0}
+body[data-page="home"] .promo-row{gap:0}
+body[data-page="home"] .promo-row > *{border-radius:0}
