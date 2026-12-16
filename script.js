@@ -13,8 +13,8 @@
    - Logged-in account display
    ========================================================== */
 
-/* GoldenGiza logo (gold pyramid mark + wordmark) */
-var GG_LOGO = "<span class=\"gg-logo\"><svg class=\"gg-mark\" viewBox=\"0 0 64 64\" width=\"40\" height=\"40\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"ggG\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fbe9a0\"/><stop offset=\".5\" stop-color=\"#e2b93b\"/><stop offset=\"1\" stop-color=\"#9c7a1a\"/></linearGradient></defs><circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"none\" stroke=\"url(#ggG)\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"14\" r=\"4.6\" fill=\"url(#ggG)\"/><polygon points=\"32,22 11,50 53,50\" fill=\"url(#ggG)\"/><g stroke=\"#111\" stroke-width=\"1.5\" stroke-linecap=\"round\"><line x1=\"26.3\" y1=\"30\" x2=\"37.7\" y2=\"30\"/><line x1=\"20.6\" y1=\"38\" x2=\"43.4\" y2=\"38\"/><line x1=\"14.9\" y1=\"46\" x2=\"49.1\" y2=\"46\"/><line x1=\"32\" y1=\"30\" x2=\"32\" y2=\"38\"/><line x1=\"26\" y1=\"38\" x2=\"26\" y2=\"46\"/><line x1=\"38\" y1=\"38\" x2=\"38\" y2=\"46\"/></g><line x1=\"13\" y1=\"54\" x2=\"51\" y2=\"54\" stroke=\"url(#ggG)\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><span class=\"gg-text\"><span class=\"gg-word\">GOLDENGIZA</span><span class=\"gg-tag\"><i></i>INDIA'S MARKETPLACE<i></i></span></span></span>";
+/* RexBazaar logo (gold pyramid mark + wordmark) */
+var GG_LOGO = "<span class=\"gg-logo\"><svg class=\"gg-mark\" viewBox=\"0 0 64 64\" width=\"40\" height=\"40\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"ggG\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fbe9a0\"/><stop offset=\".5\" stop-color=\"#e2b93b\"/><stop offset=\"1\" stop-color=\"#9c7a1a\"/></linearGradient></defs><circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"none\" stroke=\"url(#ggG)\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"14\" r=\"4.6\" fill=\"url(#ggG)\"/><polygon points=\"32,22 11,50 53,50\" fill=\"url(#ggG)\"/><g stroke=\"#111\" stroke-width=\"1.5\" stroke-linecap=\"round\"><line x1=\"26.3\" y1=\"30\" x2=\"37.7\" y2=\"30\"/><line x1=\"20.6\" y1=\"38\" x2=\"43.4\" y2=\"38\"/><line x1=\"14.9\" y1=\"46\" x2=\"49.1\" y2=\"46\"/><line x1=\"32\" y1=\"30\" x2=\"32\" y2=\"38\"/><line x1=\"26\" y1=\"38\" x2=\"26\" y2=\"46\"/><line x1=\"38\" y1=\"38\" x2=\"38\" y2=\"46\"/></g><line x1=\"13\" y1=\"54\" x2=\"51\" y2=\"54\" stroke=\"url(#ggG)\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><span class=\"gg-text\"><span class=\"gg-word\">REXBAZAAR</span><span class=\"gg-tag\"><i></i>INDIA'S MARKETPLACE<i></i></span></span></span>";
 
 (function () {
 
@@ -577,7 +577,7 @@ var GG_LOGO = "<span class=\"gg-logo\"><svg class=\"gg-mark\" viewBox=\"0 0 64 6
 
     var wa =
       U.whatsappLink(
-        'Hello GoldenGiza, I have a question.'
+        'Hello RexBazaar, I have a question.'
       );
 
 
@@ -1453,7 +1453,7 @@ var GG_LOGO = "<span class=\"gg-logo\"><svg class=\"gg-mark\" viewBox=\"0 0 64 6
         'class="wa-float" ' +
         'href="' +
         U.whatsappLink(
-          'Hello GoldenGiza, I have a question.'
+          'Hello RexBazaar, I have a question.'
         ) +
         '" ' +
         'target="_blank" ' +
@@ -1666,7 +1666,7 @@ var GG_LOGO = "<span class=\"gg-logo\"><svg class=\"gg-mark\" viewBox=\"0 0 64 6
         function (error) {
 
           console.error(
-            'GoldenGiza header wishlist initialization error:',
+            'RexBazaar header wishlist initialization error:',
             error
           );
 
@@ -1710,7 +1710,7 @@ var GG_LOGO = "<span class=\"gg-logo\"><svg class=\"gg-mark\" viewBox=\"0 0 64 6
             a.getAttribute(
               'data-message'
             ) ||
-            'Hello GoldenGiza',
+            'Hello RexBazaar',
             which
           );
 
@@ -2079,7 +2079,7 @@ var GG_LOGO = "<span class=\"gg-logo\"><svg class=\"gg-mark\" viewBox=\"0 0 64 6
           ) {
 
             console.error(
-              'GoldenGiza session error:',
+              'RexBazaar session error:',
               result.error
             );
 
@@ -2112,7 +2112,7 @@ var GG_LOGO = "<span class=\"gg-logo\"><svg class=\"gg-mark\" viewBox=\"0 0 64 6
 
 
           console.log(
-            'GoldenGiza header: signed in user:',
+            'RexBazaar header: signed in user:',
             session.user.id
           );
 
@@ -2129,7 +2129,7 @@ var GG_LOGO = "<span class=\"gg-logo\"><svg class=\"gg-mark\" viewBox=\"0 0 64 6
 
 
           console.error(
-            'GoldenGiza header session error:',
+            'RexBazaar header session error:',
             error
           );
 
@@ -2170,7 +2170,7 @@ var GG_LOGO = "<span class=\"gg-logo\"><svg class=\"gg-mark\" viewBox=\"0 0 64 6
 
 
           console.log(
-            'GoldenGiza header auth event:',
+            'RexBazaar header auth event:',
             event
           );
 
@@ -2263,7 +2263,7 @@ var GG_LOGO = "<span class=\"gg-logo\"><svg class=\"gg-mark\" viewBox=\"0 0 64 6
 
 
             console.error(
-              'GoldenGiza sign out error:',
+              'RexBazaar sign out error:',
               result.error
             );
 
@@ -2292,7 +2292,7 @@ var GG_LOGO = "<span class=\"gg-logo\"><svg class=\"gg-mark\" viewBox=\"0 0 64 6
 
 
           console.error(
-            'GoldenGiza sign out error:',
+            'RexBazaar sign out error:',
             error
           );
 
