@@ -447,6 +447,78 @@
 
 
 
+
+  /* ==========================================================
+     MOBILE: no whole-page zoom (only product photos zoom)
+  ========================================================== */
+
+  function lockPageZoom() {
+    var m = document.querySelector('meta[name="viewport"]');
+    if (!m) { m = document.createElement('meta'); m.name = 'viewport'; document.head.appendChild(m); }
+    m.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover');
+    // iOS Safari ignores user-scalable: stop the pinch gesture on the page itself
+    document.addEventListener('gesturestart', function (e) {
+      if (!e.target.closest || !e.target.closest('.gg-zoom')) e.preventDefault();
+    }, { passive: false });
+  }
+
+  function zoomBox(src, alt) {
+    var ov = document.createElement('div');
+    ov.className = 'gg-zoom';
+    ov.innerHTML = '<button type="button" class="gg-zoom-x" aria-label="Close">&times;</button>' +
+      '<img alt="" draggable="false"><p class="gg-zoom-hint">Pinch or double-tap to zoom</p>';
+    var img = ov.querySelector('img');
+    img.src = src; img.alt = alt || '';
+    var s = 1, x = 0, y = 0, pts = {}, d0 = 0, s0 = 1, last = 0, sx = 0, sy = 0, downOnBg = false;
+    function apply() {
+      var w = img.clientWidth * s, h = img.clientHeight * s;
+      var mx = Math.max(0, (w - ov.clientWidth) / 2), my = Math.max(0, (h - ov.clientHeight) / 2);
+      x = Math.min(mx, Math.max(-mx, x)); y = Math.min(my, Math.max(-my, y));
+      img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function dist() { var k = Object.keys(pts); if (k.length < 2) return 0; var a = pts[k[0]], b = pts[k[1]]; return Math.hypot(a.x - b.x, a.y - b.y); }
+    function close() { ov.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', esc); }
+    function esc(e) { if (e.key === 'Escape') close(); }
+    ov.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.gg-zoom-x')) { close(); return; }
+      ov.setPointerCapture && ov.setPointerCapture(e.pointerId);
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (Object.keys(pts).length === 2) { d0 = dist(); s0 = s; }
+      sx = e.clientX; sy = e.clientY; downOnBg = (e.target === ov);
+      var now = Date.now();
+      if (Object.keys(pts).length === 1 && now - last < 300) { s = s > 1 ? 1 : 2.5; x = y = 0; apply(); }
+      last = now;
+    });
+    ov.addEventListener('pointermove', function (e) {
+      if (!pts[e.pointerId]) return;
+      var px = pts[e.pointerId];
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (Object.keys(pts).length === 2 && d0) { s = Math.min(5, Math.max(1, s0 * dist() / d0)); apply(); }
+      else if (s > 1) { x += e.clientX - px.x; y += e.clientY - px.y; apply(); }
+    });
+    function up(e) {
+      var moved = Math.hypot(e.clientX - sx, e.clientY - sy);
+      delete pts[e.pointerId]; d0 = 0;
+      if (s <= 1.02) { s = 1; x = y = 0; apply(); }
+      if (downOnBg && moved < 6 && s === 1) close();
+    }
+    ov.addEventListener('pointerup', up);
+    ov.addEventListener('pointercancel', function (e) { delete pts[e.pointerId]; d0 = 0; });
+    ov.addEventListener('wheel', function (e) { e.preventDefault(); s = Math.min(5, Math.max(1, s - e.deltaY * 0.003)); apply(); }, { passive: false });
+    document.addEventListener('keydown', esc);
+    document.body.style.overflow = 'hidden';
+    document.body.appendChild(ov);
+  }
+
+  function setupZoomPhotos() {
+    document.addEventListener('click', function (e) {
+      var im = e.target.closest && e.target.closest('.product-detail-main-image img');
+      if (!im) return;
+      if (window.matchMedia('(min-width: 901px)').matches) return;   // desktop keeps its hover zoom
+      zoomBox(im.currentSrc || im.src, im.alt);
+    });
+  }
+
   /* ==========================================================
      WELCOME LOGIN (home page, first visit only)
      Mobile number OTP  +  Continue with Google.
@@ -701,6 +773,8 @@
   ========================================================== */
 
   function start() {
+    lockPageZoom();
+    setupZoomPhotos();
     setupTop();
     welcomeLogin();
     if (!P) return;
