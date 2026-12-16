@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact Us | Brit.Tuna</title>
-  <meta name="description" content="Contact Brit.Tuna for product questions, wholesale and bulk enquiries.">
-  <meta name="theme-color" content="#1f5a3a">
+  <title>Contact Us | RexBazaar</title>
+  <meta name="description" content="Contact RexBazaar for product questions, wholesale and bulk enquiries.">
+  <meta name="theme-color" content="#111111">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
@@ -30,8 +30,107 @@
 
       <div class="checkout-layout">
 
-        <!-- CONTACT FORM (UI only) -->
+        <!-- CONTACT FORM -->
         <form class="form-card" id="contact-form" novalidate>
           <h2>Send us a message</h2>
 
+          <div class="field">
+            <label for="contact-name">Your name</label>
+            <input id="contact-name" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="contact-phone">Phone number</label>
+            <input id="contact-phone" type="tel" autocomplete="tel" required>
+          </div>
+
+          <div class="field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" rows="5" required></textarea>
+          </div>
+
+          <p class="notice notice-small" id="contact-note" hidden></p>
+
+          <button class="btn btn-primary" type="submit">Send message</button>
+        </form>
+
+        <!-- CONTACT DETAILS -->
+        <aside class="form-card" id="contact-details">
+          <h2>Contact details</h2>
+          <p id="contact-phone-line"></p>
           <p class="notice notice-small">
+            Editable: add your email and address in config.js (contact section) and they can be shown here.
+          </p>
+        </aside>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer is built by script.js -->
+
+  <!-- 1. SUPABASE LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- 2. CONFIGURATION -->
+  <script src="config.js"></script>
+
+  <!-- 3. SUPABASE CLIENT -->
+  <script src="supabase.js"></script>
+
+  <!-- 4. PRODUCT DATA -->
+  <script src="products.js"></script>
+
+  <!-- 5. CART -->
+  <script src="cart.js"></script>
+
+  <!-- 6. WISHLIST -->
+  <script src="wishlist.js"></script>
+
+  <!-- 7. SHARED HEADER / FOOTER / AUTHENTICATION -->
+  <script src="script.js"></script>
+
+  <script>
+    (function () {
+      var cfg = (window.BT_CONFIG && window.BT_CONFIG.contact) || {};
+      var form = document.getElementById('contact-form');
+      var note = document.getElementById('contact-note');
+      var line = document.getElementById('contact-phone-line');
+
+      if (line && cfg.phone1) {
+        line.innerHTML = 'Phone: <a href="tel:' + String(cfg.phone1).replace(/[^0-9+]/g, '') + '">' +
+          String(cfg.phone1).replace(/[<>&"]/g, '') + '</a>';
+      }
+
+      function show(text, error) {
+        note.hidden = false;
+        note.textContent = text;
+        note.className = 'notice notice-small' + (error ? ' notice-error' : '');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('contact-name').value.trim();
+        var phone = document.getElementById('contact-phone').value.trim();
+        var msg = document.getElementById('contact-message').value.trim();
+
+        if (!name || !phone || !msg) {
+          show('Please fill in your name, phone number and message.', true);
+          return;
+        }
+
+        if (cfg.whatsapp1 && window.BTUtil && BTUtil.whatsappLink) {
+          var text = 'Hello RexBazaar, I am ' + name + ' (' + phone + '). ' + msg;
+          window.open(BTUtil.whatsappLink(text), '_blank', 'noopener');
+          show('Opening WhatsApp so you can send your message.', false);
+        } else {
+          show('Online messages are not switched on yet. Please call us' +
+            (cfg.phone1 ? ' on ' + cfg.phone1 : '') + '.', false);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
