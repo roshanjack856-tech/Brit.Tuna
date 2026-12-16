@@ -1,5 +1,5 @@
 /* ==========================================================
-   supabase.js — Brit.Tuna Supabase Connection
+   supabase.js — RexBazaar Supabase Connection
 
    LOAD ORDER:
 
@@ -23,7 +23,7 @@
   if (!window.supabase) {
 
     console.error(
-      'Brit.Tuna: Supabase JavaScript library is not loaded.'
+      'RexBazaar: Supabase JavaScript library is not loaded.'
     );
 
     return;
@@ -33,13 +33,13 @@
 
 
   /* ========================================================
-     CHECK BRIT.TUNA CONFIG
+     CHECK REXBAZAAR CONFIG
   ======================================================== */
 
   if (!window.BT_CONFIG) {
 
     console.error(
-      'Brit.Tuna: BT_CONFIG was not found. Check config.js.'
+      'RexBazaar: BT_CONFIG was not found. Check config.js.'
     );
 
     return;
@@ -55,7 +55,7 @@
   if (!window.BT_CONFIG.supabase) {
 
     console.error(
-      'Brit.Tuna: Supabase configuration was not found inside BT_CONFIG.'
+      'RexBazaar: Supabase configuration was not found inside BT_CONFIG.'
     );
 
     return;
@@ -87,7 +87,7 @@
   ) {
 
     console.error(
-      'Brit.Tuna: Supabase Project URL is missing.'
+      'RexBazaar: Supabase Project URL is missing.'
     );
 
     return;
@@ -103,7 +103,7 @@
   ) {
 
     console.error(
-      'Brit.Tuna: Supabase Project URL is invalid.'
+      'RexBazaar: Supabase Project URL is invalid.'
     );
 
     return;
@@ -122,7 +122,7 @@
   ) {
 
     console.error(
-      'Brit.Tuna: Supabase Publishable Key is missing.'
+      'RexBazaar: Supabase Publishable Key is missing.'
     );
 
     return;
@@ -138,7 +138,7 @@
   ) {
 
     console.error(
-      'Brit.Tuna: Replace the Supabase key placeholder in config.js.'
+      'RexBazaar: Replace the Supabase key placeholder in config.js.'
     );
 
     return;
@@ -184,7 +184,7 @@
 
 
     console.log(
-      'Brit.Tuna: Supabase connected successfully.'
+      'RexBazaar: Supabase connected successfully.'
     );
 
   }
@@ -192,7 +192,7 @@
   catch (error) {
 
     console.error(
-      'Brit.Tuna: Failed to create Supabase client:',
+      'RexBazaar: Failed to create Supabase client:',
       error
     );
 
