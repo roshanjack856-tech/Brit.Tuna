@@ -1,5 +1,5 @@
 /* ==========================================================
-   products.js — GoldenGiza
+   products.js — RexBazaar
    Product catalogue + Supabase products + product variants
    ========================================================== */
 
@@ -1242,7 +1242,7 @@ async function loadFromDatabase() {
   if (!window.supabaseClient) {
 
     console.warn(
-      'GoldenGiza: Supabase client unavailable. Using demo products.'
+      'RexBazaar: Supabase client unavailable. Using demo products.'
     );
 
     return cache;
@@ -1310,7 +1310,7 @@ async function loadFromDatabase() {
     if (result.error) {
 
       console.warn(
-        'GoldenGiza: Supabase products unavailable. Using demo products.',
+        'RexBazaar: Supabase products unavailable. Using demo products.',
         result.error
       );
 
@@ -1354,7 +1354,7 @@ async function loadFromDatabase() {
 
 
       console.log(
-        'GoldenGiza: Loaded ' +
+        'RexBazaar: Loaded ' +
         databaseProducts.length +
         ' product(s) from Supabase.'
       );
@@ -1365,7 +1365,7 @@ async function loadFromDatabase() {
 
 
     console.warn(
-      'GoldenGiza: No active Supabase products with variants. Using demo catalogue.'
+      'RexBazaar: No active Supabase products with variants. Using demo catalogue.'
     );
 
 
@@ -1375,7 +1375,7 @@ async function loadFromDatabase() {
   } catch (error) {
 
     console.warn(
-      'GoldenGiza: Product loading failed. Using demo catalogue.',
+      'RexBazaar: Product loading failed. Using demo catalogue.',
       error
     );
 
@@ -2343,7 +2343,7 @@ function productUrl(p) {
 
 
   var msg =
-    'Hello GoldenGiza, I would like to order:\n' +
+    'Hello RexBazaar, I would like to order:\n' +
     'Product: ' +
     p.name +
     '\nPack size: ' +
@@ -3028,7 +3028,7 @@ var bestsellerGrid =
 
   if (!grid) {
     console.warn(
-      'GoldenGiza: product-grid not found.'
+      'RexBazaar: product-grid not found.'
     );
     return;
   }
@@ -3337,7 +3337,7 @@ var bestsellerGrid =
     } catch (error) {
 
       console.error(
-        'GoldenGiza: Shop render error.',
+        'RexBazaar: Shop render error.',
         error
       );
 
@@ -3429,7 +3429,7 @@ var bestsellerGrid =
 
   if (!grid) {
     console.warn(
-      'GoldenGiza: Products product-grid not found.'
+      'RexBazaar: Products product-grid not found.'
     );
     return;
   }
@@ -3923,7 +3923,7 @@ var bestsellerGrid =
 
 
     var detailsWhatsappMessage =
-      'Hello GoldenGiza, I would like to order:\n' +
+      'Hello RexBazaar, I would like to order:\n' +
       'Product: ' +
       p.name +
       '\nPack size: ' +
@@ -4999,7 +4999,7 @@ pdThumbnailButtons.forEach(
       /* WHATSAPP MESSAGE */
 
       var msg =
-        'Hello GoldenGiza, I would like to order:\n' +
+        'Hello RexBazaar, I would like to order:\n' +
         'Product: ' +
         p.name +
         '\nPack size: ' +
@@ -5262,7 +5262,7 @@ pdThumbnailButtons.forEach(
         ) {
 
           console.error(
-            'GoldenGiza: Cart is not available.'
+            'RexBazaar: Cart is not available.'
           );
 
           toast(
@@ -5346,7 +5346,7 @@ pdThumbnailButtons.forEach(
         } catch (error) {
 
           console.error(
-            'GoldenGiza: Add to cart failed.',
+            'RexBazaar: Add to cart failed.',
             error
           );
 
@@ -5432,7 +5432,7 @@ pdThumbnailButtons.forEach(
         })
       );
     } catch (error) {
-      console.error('GoldenGiza: Buy Now handoff failed.', error);
+      console.error('RexBazaar: Buy Now handoff failed.', error);
       toast('Unable to start checkout. Please try again.');
       return;
     }
@@ -5659,7 +5659,7 @@ async function initializeWishlistUI() {
   } catch (error) {
 
     console.error(
-      'GoldenGiza: Wishlist initialization failed.',
+      'RexBazaar: Wishlist initialization failed.',
       error
     );
 
@@ -5713,7 +5713,7 @@ document.addEventListener(
     if (!wishlistAvailable()) {
 
       console.error(
-        'GoldenGiza: Wishlist is unavailable.'
+        'RexBazaar: Wishlist is unavailable.'
       );
 
 
@@ -5801,7 +5801,7 @@ document.addEventListener(
     } catch (error) {
 
       console.error(
-        'GoldenGiza: Wishlist update failed.',
+        'RexBazaar: Wishlist update failed.',
         error
       );
 
@@ -5876,7 +5876,7 @@ document.addEventListener(
     if (!window.BTCart) {
 
       console.error(
-        'GoldenGiza: Cart is not available.'
+        'RexBazaar: Cart is not available.'
       );
 
 
@@ -5979,7 +5979,7 @@ document.addEventListener(
     } catch (error) {
 
       console.error(
-        'GoldenGiza: Add to cart failed.',
+        'RexBazaar: Add to cart failed.',
         error
       );
 
@@ -6095,7 +6095,7 @@ document.addEventListener(
     } catch (error) {
 
       console.error(
-        'GoldenGiza: Product initialization failed.',
+        'RexBazaar: Product initialization failed.',
         error
       );
 
