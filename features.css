@@ -1,5 +1,5 @@
 /* ==========================================================
-   GOLDENGIZA  FEATURES  (batch 1)  -  uses your existing colours
+   REXBAZAAR  FEATURES  (batch 1)  -  uses your existing colours
    ========================================================== */
 
 :root {
@@ -261,3 +261,21 @@ html.ft-lock { overflow: hidden; }
 .gw-foot{padding:14px 18px;text-align:center;font-size:.82rem;color:#555}
 .gw-foot a{color:#8a6a10;font-weight:600}
 @media(max-width:480px){.gw-body{padding:30px 20px 18px}.gw-btn{width:100%}}
+
+/* ===== mobile: stable page, only photos zoom ===== */
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{touch-action:pan-x pan-y}
+img,video,svg{max-width:100%}
+.gg-fx.gg-l,.gg-fx.gg-r{overflow:clip}
+@media(max-width:900px){
+  .cart-layout,.checkout-layout{grid-template-columns:minmax(0,1fr)!important}
+  .gg-fx.gg-l,.gg-fx.gg-r{transform:translateY(26px)}
+  .gg-fx.gg-in{transform:none}
+  .form-card,.card,.container{min-width:0}
+  input,select,textarea{font-size:16px}   /* stops iPhone auto-zoom when a field is tapped */
+}
+.product-detail-main-image{cursor:zoom-in}
+.gg-zoom{position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;touch-action:none;overflow:hidden}
+.gg-zoom img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;user-select:none;-webkit-user-select:none;will-change:transform}
+.gg-zoom-x{position:absolute;top:12px;right:14px;z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.gg-zoom-hint{position:absolute;bottom:18px;left:0;right:0;margin:0;text-align:center;color:#ddd;font-size:.8rem;pointer-events:none}
