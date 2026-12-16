@@ -1,5 +1,5 @@
 /* ==========================================================
-   GoldenGiza — home page banners (index.html only)
+   RexBazaar — home page banners (index.html only)
    1. Top box: marketplace picture banner (slides + tiles)
    2. Two lower boxes: "giant word + product" showcase style
    ========================================================== */
@@ -215,3 +215,6 @@ body[data-page="home"] .promo-sec > .container {
   padding-right: 0 !important;
   overflow: hidden;
 }
+
+/* black border around the whole second section (the marked frame) */
+body[data-page="home"] .promo-sec{border:3px solid #111;box-sizing:border-box;background:#f1f2f4}
