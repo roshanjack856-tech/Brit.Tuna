@@ -93,7 +93,7 @@
         } catch (error) {
 
           console.error(
-            "GoldenGiza wishlist listener error:",
+            "RexBazaar wishlist listener error:",
             error
           );
 
@@ -151,7 +151,7 @@
     ) {
 
       console.error(
-        "GoldenGiza wishlist session error:",
+        "RexBazaar wishlist session error:",
         result.error
       );
 
@@ -256,7 +256,7 @@
     ) {
 
       console.error(
-        "GoldenGiza wishlist load error:",
+        "RexBazaar wishlist load error:",
         result.error
       );
 
@@ -509,7 +509,7 @@
 
 
       console.error(
-        "GoldenGiza wishlist add error:",
+        "RexBazaar wishlist add error:",
         result.error
       );
 
@@ -614,7 +614,7 @@
     ) {
 
       console.error(
-        "GoldenGiza wishlist remove error:",
+        "RexBazaar wishlist remove error:",
         result.error
       );
 
@@ -750,7 +750,7 @@
     } catch (error) {
 
       console.error(
-        "GoldenGiza wishlist subscriber error:",
+        "RexBazaar wishlist subscriber error:",
         error
       );
 
@@ -883,7 +883,7 @@
                     ) {
 
                       console.error(
-                        "GoldenGiza wishlist reload error:",
+                        "RexBazaar wishlist reload error:",
                         error
                       );
 
