@@ -11,24 +11,61 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="shop-ui.css">
 </head>
 <body data-page="shop">
 
   <div id="site-header"></div>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <h1>Shop</h1>
-        <p>Search, filter and sort all available products.</p>
+    <!-- ===== SHOP BANNER ===== -->
+    <section class="sh-hero">
+      <div class="sh-wrap sh-hero-in">
+        <div class="sh-hero-copy">
+          <span class="sh-chip">NEW ARRIVALS</span>
+          <h1>Shop everything,<br>from trusted sellers</h1>
+          <p>Fashion, footwear, electronics, home and groceries. Compare prices, pay on delivery, order in minutes.</p>
+          <div class="sh-hero-btns">
+            <a class="sh-btn" href="#product-grid">Explore collection</a>
+            <a class="sh-btn sh-btn-line" href="contact.html">Bulk / wholesale</a>
+          </div>
+        </div>
+        <div class="sh-hero-art" aria-hidden="true">
+          <span class="sh-word">SHOP</span>
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=75" alt="" loading="eager" onerror="this.style.display='none'">
+        </div>
       </div>
     </section>
 
-    <div class="container page-body">
+    <!-- ===== PERKS ===== -->
+    <div class="sh-wrap">
+      <ul class="sh-perks" aria-label="Why shop with us">
+        <li><b>Cash on Delivery</b><span>On eligible products</span></li>
+        <li><b>Clear Pricing</b><span>MRP and offer price shown</span></li>
+        <li><b>Retail &amp; Bulk</b><span>One place for both</span></li>
+        <li><b>WhatsApp Support</b><span>Ask before you order</span></li>
+      </ul>
+
+      <!-- ===== TWO PROMO CARDS ===== -->
+      <div class="sh-promos">
+        <a class="sh-promo" href="shop.html?q=shoes">
+          <div><small>FOOTWEAR</small><h2>Shoes &amp; <br>Sneakers</h2><span class="sh-btn sh-btn-sm">Shop now</span></div>
+          <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy" onerror="this.style.display='none'">
+        </a>
+        <a class="sh-promo sh-promo-dark" href="shop.html?q=shirt">
+          <div><small>FASHION</small><h2>T-Shirts &amp; <br>Everyday Wear</h2><span class="sh-btn sh-btn-sm sh-btn-inv">Shop now</span></div>
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy" onerror="this.style.display='none'">
+        </a>
+      </div>
+    </div>
+
+    <div class="sh-wrap page-body sh-body">
       
 
       <!-- Filters (the select options are filled in by products.js) -->
-      <div class="shop-toolbar" style="margin-top:18px">
+      <div class="sh-head"><h2>All Products</h2><span id="result-count" aria-live="polite"></span></div>
+
+      <div class="shop-toolbar">
         <div class="field field-search">
           <label for="search-input">Search products</label>
           <input id="search-input" type="search" placeholder="e.g. basmati, garlic pickle" autocomplete="off">
@@ -48,9 +85,6 @@
         <button type="button" class="btn btn-outline" id="reset-filters">Reset</button>
       </div>
 
-      <div class="result-bar">
-        <span id="result-count" aria-live="polite"></span>
-      </div>
 
       <div class="product-grid" id="product-grid">
         <p class="loading">Loading products…</p>
