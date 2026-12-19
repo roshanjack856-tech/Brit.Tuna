@@ -10,7 +10,7 @@
 (function () {
   'use strict';
 
-  var SITE_KEY = '';   // <-- paste your Turnstile SITE key here
+  var SITE_KEY = '0x4AAAAAAG3TYi5_wmUfQFOi';   // <-- paste your Turnstile SITE key here
 
   var key = (window.BT_CONFIG && window.BT_CONFIG.turnstileSiteKey) || SITE_KEY;
   var loading = null;
