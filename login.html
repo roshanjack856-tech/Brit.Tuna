@@ -433,6 +433,8 @@
 
         </div>
 
+        <div id="captcha-box" style="margin:0 0 14px;min-height:0"></div>
+
         <button
           type="submit"
           id="login-button"
@@ -484,6 +486,7 @@
 =========================================== -->
 
 <script src="config.js"></script>
+<script src="captcha.js"></script>
 
 
 <!-- ==========================================
@@ -512,6 +515,7 @@
 =========================================== -->
 
 <script src="script.js"></script>
+<script>window.ggCaptcha = window.BTCaptcha ? BTCaptcha.mount(document.getElementById("captcha-box")) : null;</script>
 
 
 <!-- ==========================================
@@ -733,6 +737,26 @@
         'Signing In...';
 
 
+      let captchaToken = '';
+
+      if (window.ggCaptcha && window.ggCaptcha.enabled) {
+
+        captchaToken = await window.ggCaptcha.token();
+
+        if (!captchaToken) {
+
+          loginMessage.textContent =
+            'Please complete the security check.';
+
+          loginButton.disabled = false;
+
+          loginButton.textContent = 'Sign In';
+
+          return;
+        }
+      }
+
+
       try {
 
         const {
@@ -745,9 +769,13 @@
 
               email: email,
 
-              password: password
+              password: password,
+
+              options: { captchaToken: captchaToken || undefined }
 
             });
+
+        if (window.ggCaptcha) window.ggCaptcha.reset();
 
 
         if (error) {
