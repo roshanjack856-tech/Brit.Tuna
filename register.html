@@ -289,6 +289,8 @@
 
 
 
+            <div id="captcha-box" style="margin:0 0 14px;min-height:0"></div>
+
             <!-- REGISTER BUTTON -->
 
             <button
@@ -421,6 +423,7 @@
   ============================================= -->
 
   <script src="config.js"></script>
+  <script src="captcha.js"></script>
 
 
 
@@ -453,6 +456,7 @@
   ============================================= -->
 
   <script src="script.js"></script>
+  <script>window.ggCaptcha = window.BTCaptcha ? BTCaptcha.mount(document.getElementById("captcha-box")) : null;</script>
 
 
 
@@ -806,6 +810,26 @@
 
 
 
+        let captchaToken = '';
+
+        if (window.ggCaptcha && window.ggCaptcha.enabled) {
+
+          captchaToken = await window.ggCaptcha.token();
+
+          if (!captchaToken) {
+
+            registerMessage.textContent =
+              'Please complete the security check.';
+
+            registerButton.disabled = false;
+
+            registerButton.textContent = 'Create Account';
+
+            return;
+          }
+        }
+
+
         try {
 
 
@@ -826,6 +850,8 @@
 
                 options: {
 
+                  captchaToken: captchaToken || undefined,
+
                   data: {
 
                     full_name:
@@ -836,6 +862,8 @@
                 }
 
               });
+
+          if (window.ggCaptcha) window.ggCaptcha.reset();
 
 
 
