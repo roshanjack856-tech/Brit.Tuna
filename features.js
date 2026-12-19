@@ -577,6 +577,7 @@
               '<button type="submit" class="gw-btn">VERIFY &amp; CONTINUE</button>' +
             '</form>' +
 
+            '<div class="gw-captcha" style="display:flex;justify-content:center;margin-top:10px"></div>' +
             '<p class="gw-msg" role="status" aria-live="polite"></p>' +
           '</div>' +
           '<div class="gw-or"><span>OR</span>' +
@@ -617,13 +618,25 @@
         }, 1000);
       }
 
+      var cap = null;
+      (function () {
+        function go() { cap = window.BTCaptcha ? window.BTCaptcha.mount($('.gw-captcha')) : null; }
+        if (window.BTCaptcha) go();
+        else { var sc = document.createElement('script'); sc.src = 'captcha.js'; sc.onload = go; document.head.appendChild(sc); }
+      })();
+
       function sendOtp(btn) {
         say('');
         if (btn) btn.disabled = true;
-        return sb.auth.signInWithOtp({ phone: '+91' + phone, options: { channel: 'sms' } }).then(function (r) {
-          if (btn) btn.disabled = false;
-          if (r.error) { say(friendly(r.error), true); return false; }
-          return true;
+        var need = cap && cap.enabled;
+        return (need ? cap.token() : Promise.resolve('')).then(function (ct) {
+          if (need && !ct) { if (btn) btn.disabled = false; say('Please complete the security check.', true); return false; }
+          return sb.auth.signInWithOtp({ phone: '+91' + phone, options: { channel: 'sms', captchaToken: ct || undefined } }).then(function (r) {
+            if (need) cap.reset();
+            if (btn) btn.disabled = false;
+            if (r.error) { say(friendly(r.error), true); return false; }
+            return true;
+          });
         }).catch(function (e) { if (btn) btn.disabled = false; say(friendly(e), true); return false; });
       }
 
